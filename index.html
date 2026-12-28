@@ -338,7 +338,6 @@
       <span>✅ जुने फोटो सुरक्षित राहतात</span> • 
       <span>✅ डबल नंबर एकत्र होतात</span> • 
       <span>✅ इंटरनेटशिवाय चालते</span>
-      <span>✅ अधिक माहितीसाठी ६.मदत तपासुन पहा</span>
     </div>
   </div>
 
@@ -592,7 +591,7 @@
         <h3>पायरी ४: नवीन मराठी फाईल मोबाईलमध्ये कशी टाकावी (Import)?</h3>
         <ul>
           <li>फोनमधील सर्व जुने कॉन्टॅक्ट्स डिलीट झाल्यावर <b>Contacts ॲप ➔ Fix & manage (किंवा Settings) ➔ Import from file</b> वर क्लिक करा.</li>
-          <li>तुमचे Gmail खाते (किंवा Device) निवडा आणि डाउनलोड केलेली नवीन <code>contacts_marathi_v2.1.vcf</code> फाईल निवडा.</li>
+          <li>तुमचे Gmail खाते (किंवा Device) निवडा आणि डाउनलोड केलेली नवीन <code>contacts_marathi_v3.0.vcf</code> फाईल निवडा.</li>
           <li>काही सेकंदांत तुमचे सर्व कॉन्टॅक्ट्स जुन्या फोटोसह स्वच्छ मराठी व English मध्ये फोनमध्ये दिसू लागतील!</li>
         </ul>
       </div>
@@ -1136,9 +1135,49 @@
     return cleanBase64.length > 20 ? `data:${mime};base64,${cleanBase64}` : null;
   }
 
-  function processLoadedText(text, fileName) {
+  function compressPhotoBase64(rawPhotoLine) {
+    return new Promise(resolve => {
+      const colonIdx = rawPhotoLine.indexOf(':');
+      if (colonIdx === -1) { resolve(rawPhotoLine); return; }
+
+      const header = rawPhotoLine.substring(0, colonIdx).toUpperCase();
+      const dataPart = rawPhotoLine.substring(colonIdx + 1).trim();
+      let mime = 'image/jpeg';
+      if (header.includes('PNG')) mime = 'image/png';
+      else if (header.includes('GIF')) mime = 'image/gif';
+
+      const cleanB64 = dataPart.replace(/\s+/g, '');
+      if (cleanB64.length < 20) { resolve(rawPhotoLine); return; }
+
+      const img = new Image();
+      img.onload = () => {
+        const maxSize = 180;
+        const w = Math.min(img.width || maxSize, maxSize);
+        const h = Math.min(img.height || maxSize, maxSize);
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, w, h);
+        const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.80);
+        const newB64 = compressedDataUrl.split(',')[1];
+        resolve(`PHOTO;ENCODING=BASE64;JPEG:${newB64}`);
+      };
+      img.onerror = () => resolve(rawPhotoLine);
+      img.src = dataPart.startsWith('data:') ? dataPart : `data:${mime};base64,${cleanB64}`;
+    });
+  }
+
+  async function processLoadedText(text, fileName) {
     currentPhoneFormat = document.getElementById('phoneFormatSelect').value;
     parsedContacts = parseVCF(text);
+
+    for (let c of parsedContacts) {
+      if (c.photos && c.photos.length > 0) {
+        c.photos[0] = await compressPhotoBase64(c.photos[0]);
+      }
+    }
+
     detectDuplicateGroups();
     updateNoNameCount();
     updateSelectedTestCount();
@@ -1149,7 +1188,7 @@
 
     const photoCount = parsedContacts.filter(c => c.photos && c.photos.length > 0).length;
     document.getElementById('convStatus').textContent =
-      `यशस्वीरित्या ${parsedContacts.length} कॉन्टॅक्ट्स लोड झाले (${photoCount} फोटोसह). खालील यादी तपासा व लाईव्ह एडिट करा.`;
+      `यशस्वीरित्या ${parsedContacts.length} कॉन्टॅक्ट्स लोड झाले (${photoCount} स्पष्ट फोटोसह). खालील यादी तपासा व लाईव्ह एडिट करा.`;
 
     document.getElementById('step2Card').style.display = 'block';
     document.getElementById('step3Card').style.display = 'block';
@@ -1586,7 +1625,31 @@
         });
       }
       if (botFinal) lines.push(formatPropertyForVersion('ORG', botFinal, ver));
-      if (c.photos && c.photos.length > 0) c.photos.forEach(ph => lines.push(ph));
+
+      if (c.photos && c.photos.length > 0) {
+        c.photos.forEach(ph => {
+          const colonIdx = ph.indexOf(':');
+          if (colonIdx === -1) return;
+          const header = ph.substring(0, colonIdx).toUpperCase();
+          const b64 = ph.substring(colonIdx + 1).replace(/\s+/g, '');
+          if (b64.length < 20) return;
+
+          let imgType = 'JPEG';
+          if (header.includes('PNG')) imgType = 'PNG';
+          else if (header.includes('GIF')) imgType = 'GIF';
+
+          let formattedPhoto = '';
+          if (ver === '2.1') {
+            formattedPhoto = `PHOTO;ENCODING=BASE64;${imgType}:${b64}`;
+          } else if (ver === '3.0') {
+            formattedPhoto = `PHOTO;ENCODING=b;TYPE=${imgType}:${b64}`;
+          } else {
+            formattedPhoto = `PHOTO:data:image/${imgType.toLowerCase()};base64,${b64}`;
+          }
+          lines.push(formattedPhoto.match(/.{1,74}/g).join('\r\n '));
+        });
+      }
+
       lines.push('END:VCARD');
       return lines.join('\r\n');
     }).join('\r\n') + '\r\n';
