@@ -1,8 +1,7 @@
 <!DOCTYPE html>
-<html lang="mr">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<html lang="mr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>मराठी कॉन्टॅक्ट रूपांतरक (VCF Converter)</title>
   <style>
     :root {
@@ -207,6 +206,22 @@
     .btn-outline:hover { background: #f1f5f9; }
     .btn-lg { padding: 12px 20px; font-size: 15px; border-radius: 10px; }
 
+    /* Apply All inline button */
+    .apply-all-btn {
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #86efac;
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .apply-all-btn:hover { background: #bbf7d0; }
+
     /* Summary Bar & Toolbar */
     .summary-strip {
       display: flex;
@@ -262,6 +277,7 @@
     .tag { font-size: 11px; padding: 2px 6px; border-radius: 4px; margin-left: 4px; font-weight: 600; }
     .tag-org { background: #fef3c7; color: #92400e; }
     .tag-photo { background: #dcfce7; color: #166534; }
+    .tag-edited { background: #e0e7ff; color: #3730a3; }
     .dup-pill { display: inline-block; background: #fee2e2; color: #991b1b; padding: 3px 8px; border-radius: 12px; font-size: 12px; margin: 2px 4px 2px 0; font-weight: 600; }
     .no-name-tag { color: #94a3b8; font-style: italic; font-size: 13px; }
     .warn-num { color: #dc2626; font-size: 12px; font-weight: 600; }
@@ -303,142 +319,111 @@
 <body>
 <div class="container">
   <div class="app-header">
-    <h1>📱 मराठी कॉन्टॅक्ट रूपांतरक (VCF Converter)</h1>
-    <p>तुमच्या जुन्या कॉन्टॅक्ट फाईलमधील सर्व नावे फोटोसह आपोआप मराठी व English मध्ये बदला.</p>
+    <h1>📱 मराठी कॉन्टॅक्ट रूपांतरक</h1>
+    <p>तुमच्या कॉन्टॅक्ट फाईलमधील सर्व नावे फोटोसह मराठी व English मध्ये बदला.</p>
   </div>
 
-  <!-- Clean Navigation Tabs -->
   <div class="nav-tabs">
-    <button class="tab-btn active" onclick="switchTab('converter', this)">१. नावे बदला (मुख्य)</button>
+    <button class="tab-btn active" onclick="switchTab('converter', this)">१. नावे बदला</button>
     <button class="tab-btn" id="tabDupBtn" onclick="switchTab('duplicates', this)">२. डबल नंबर (0)</button>
-    <button class="tab-btn" onclick="switchTab('preview', this)">३. कॉल स्क्रीन Preview</button>
+    <button class="tab-btn" onclick="switchTab('preview', this)">३. कॉल Preview</button>
     <button class="tab-btn" id="tabNoNameBtn" onclick="switchTab('noname', this)">४. नाव नसलेले (0)</button>
     <button class="tab-btn" onclick="switchTab('viewer', this)">५. फाईल तपासा</button>
-    <button class="tab-btn" onclick="switchTab('manual', this)">६. मदत (Guide)</button>
+    <button class="tab-btn" onclick="switchTab('manual', this)">६. मदत</button>
   </div>
 
-  <!-- TAB 1: CONVERTER (3-STEP GUIDED FLOW) -->
   <div id="converter" class="tab-content active">
-
-    <!-- STEP 1: UPLOAD & STYLE -->
     <div class="card">
-      <div class="step-title"><span class="step-badge">१</span> तुमची कॉन्टॅक्ट फाईल (.vcf) निवडा</div>
-
+      <div class="step-title"><span class="step-badge">१</span> कॉन्टॅक्ट फाईल (.vcf) निवडा</div>
       <div class="upload-zone">
         <label for="vcfInput" class="upload-btn-label">📂 मोबाईलमधून .vcf फाईल निवडा</label>
-        <input type="file" id="vcfInput" accept=".vcf,text/vcard,text/x-vcard" />
+        <input type="file" id="vcfInput" accept=".vcf,text/vcard,text/x-vcard">
         <div id="selectedFileName" class="file-name-display">अजून कोणतीही फाईल निवडलेली नाही</div>
-
-        <div style="margin-top:10px;">
-          <label style="font-size:13px; font-weight:600; color:#1e40af; cursor:pointer;">
-            <input type="checkbox" id="autoGoogleChk" checked /> 🌐 इंटरनेट चालू असल्यास Google द्वारे अचूक मराठी करा
-          </label>
-        </div>
       </div>
 
       <div style="margin-top:16px;">
-        <div style="font-size:13px; font-weight:700; color:#334155; margin-bottom:6px;">फोन आल्यावर स्क्रीनवर नाव कसे दिसावे?</div>
+        <div style="font-size:13px; font-weight:700; color:#334155; margin-bottom:6px;">स्क्रीनवर नाव कसे दिसावे?</div>
         <div class="style-grid">
           <label class="style-card selected" id="optTopMrBotEn">
-            <input type="radio" name="convMode" value="top-mr-bot-en" checked onchange="changeMode('top-mr-bot-en')" />
-            <div>
-              <strong>वर मराठी / खाली English</strong>
-              <span>उदा. वर <b>रमेश पाटील</b> व खाली <b>Ramesh Patil</b> (सर्वोत्तम)</span>
-            </div>
+            <input type="radio" name="convMode" value="top-mr-bot-en" checked="" onchange="changeMode('top-mr-bot-en')">
+            <div><strong>वर मराठी / खाली English</strong><span>रमेश पाटील / Ramesh Patil</span></div>
           </label>
           <label class="style-card" id="optEnMr">
-            <input type="radio" name="convMode" value="en-mr" onchange="changeMode('en-mr')" />
-            <div>
-              <strong>फक्त मराठी</strong>
-              <span>उदा. फक्त <b>रमेश पाटील</b> दिसेल</span>
-            </div>
+            <input type="radio" name="convMode" value="en-mr" onchange="changeMode('en-mr')">
+            <div><strong>फक्त मराठी</strong><span>रमेश पाटील</span></div>
           </label>
           <label class="style-card" id="optMrEn">
-            <input type="radio" name="convMode" value="mr-en" onchange="changeMode('mr-en')" />
-            <div>
-              <strong>फक्त English</strong>
-              <span>उदा. फक्त <b>Ramesh Patil</b> दिसेल</span>
-            </div>
+            <input type="radio" name="convMode" value="mr-en" onchange="changeMode('mr-en')">
+            <div><strong>फक्त English</strong><span>Ramesh Patil</span></div>
           </label>
         </div>
       </div>
 
-      <!-- Hidden Technical Options -->
       <details class="adv-details">
-        <summary>⚙️ प्रगत सेटिंग्ज (नंबर फॉरमॅट, VCF व्हर्जन किंवा मजकूर पेस्ट करा)</summary>
+        <summary>⚙️ प्रगत सेटिंग्ज (नंबर फॉरमॅट, VCF व्हर्जन व पेस्ट)</summary>
         <div class="adv-grid">
           <div class="field-group">
             <label for="phoneFormatSelect">📞 मोबाईल नंबर फॉरमॅट</label>
             <select id="phoneFormatSelect" onchange="changePhoneFormat()">
-              <option value="plus91_compact">+919999988888 (स्वच्छ +91 फॉरमॅट)</option>
-              <option value="plus91_space">+91 99999 88888 (स्पेससह +91)</option>
-              <option value="ten_digit">9999988888 (फक्त १० अंकी)</option>
-              <option value="keep_original">मूळ नंबर जसा आहे तसा ठेवा</option>
+              <option value="plus91_compact">+919999988888</option>
+              <option value="plus91_space">+91 99999 88888</option>
+              <option value="ten_digit">9999988888</option>
+              <option value="keep_original">मूळ नंबर ठेवा</option>
             </select>
           </div>
           <div class="field-group">
             <label for="targetVersionSelect">🔄 आउटपुट VCF व्हर्जन</label>
             <select id="targetVersionSelect" onchange="changeTargetVersion()">
-              <option value="auto">मूळ व्हर्जन ठेवा (Auto)</option>
-              <option value="2.1">v2.1 (जुन्या अँड्रॉइड फोनसाठी)</option>
-              <option value="3.0">v3.0 (नवीन फोन / Google Contacts)</option>
-              <option value="4.0">v4.0 (Latest Standard)</option>
+              <option value="auto">Auto (मूळ व्हर्जन)</option>
+              <option value="2.1">v2.1</option>
+              <option value="3.0">v3.0</option>
+              <option value="4.0">v4.0</option>
             </select>
           </div>
         </div>
-
         <div style="margin-top:12px;">
-          <label style="font-size:12px; font-weight:600; color:#475569;">किंवा थेट VCF मजकूर येथे पेस्ट करा:</label>
-          <textarea id="vcfPasteBox" class="paste-area" placeholder="BEGIN:VCARD ... END:VCARD मजकूर येथे पेस्ट करा"></textarea>
-          <button class="btn btn-outline" style="margin-top:6px;" type="button" onclick="loadFromPasteBox()">पेस्ट केलेला मजकूर वाचा</button>
+          <textarea id="vcfPasteBox" class="paste-area" placeholder="BEGIN:VCARD ... END:VCARD"></textarea>
+          <button class="btn btn-outline" style="margin-top:6px;" type="button" onclick="loadFromPasteBox()">पेस्ट मजकूर वाचा</button>
         </div>
       </details>
-
       <div id="convStatus" style="margin-top:10px; font-size:13px; color:#059669; font-weight:600;"></div>
     </div>
 
-    <!-- STEP 2: REVIEW & EDIT NAMES -->
-    <div class="card" id="step2Card" style="display:none;">
-      <div class="step-title"><span class="step-badge">२</span> नावे तपासा व अचूक करा</div>
-
+    <div class="card" id="step2Card" style="display: none;">
+      <div class="step-title"><span class="step-badge">२</span> नावे तपासा व लाईव्ह एडिट करा</div>
       <div class="summary-strip" id="summaryStrip"></div>
 
-      <!-- थेट समोर दिसणारे Google अचूक रूपांतरण व कायमचा शब्द जोडण्याचा बार -->
       <div style="background:#f0fdf4; border:1px solid #86efac; padding:10px; border-radius:10px; margin-bottom:12px; display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between;">
-        <button class="btn" style="background:#0284c7;" type="button" id="btnGoogleSync" onclick="runGoogleTransliterationAll()">🌐 सर्व नावे Google मराठीत अचूक करा</button>
         <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
-          <input type="text" id="customEnInput" placeholder="English (उदा. vishal)" style="padding:7px 10px; border:1px solid #86efac; border-radius:6px; font-size:13px; width:145px;" />
-          <input type="text" id="customMrInput" placeholder="मराठी (उदा. विशाल)" style="padding:7px 10px; border:1px solid #86efac; border-radius:6px; font-size:13px; width:145px;" />
+          <input type="text" id="customEnInput" placeholder="English (उदा. patil)" style="padding:7px 10px; border:1px solid #86efac; border-radius:6px; font-size:13px; width:150px;">
+          <input type="text" id="customMrInput" placeholder="मराठी (उदा. पाटील)" style="padding:7px 10px; border:1px solid #86efac; border-radius:6px; font-size:13px; width:150px;">
           <button class="btn btn-green" type="button" onclick="addCustomDictWord()">+ कायमचे सेव्ह करा</button>
         </div>
         <span id="customDictStatus" style="font-size:12px; color:#15803d; font-weight:600; width:100%;"></span>
       </div>
 
       <div class="toolbar">
-        <input type="text" id="convSearch" class="search-input" placeholder="🔍 नाव किंवा नंबर शोधा..." onkeyup="filterConverterTable()" />
+        <input type="text" id="convSearch" class="search-input" placeholder="🔍 नाव किंवा नंबर शोधा..." onkeyup="filterConverterTable()">
         <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-          <label style="font-size:13px; color:#475569; cursor:pointer;">
-            <input type="checkbox" id="skipNoPhoneCheck" checked onchange="renderConverterRows(parsedContacts)" /> रिकामे कार्ड्स वगळा
-          </label>
-          <button class="btn btn-amber" type="button" id="quickDupBtn" style="display:none;" onclick="openDuplicatesTab()">⚠️ डबल नंबर एकत्र करा (<span id="quickDupCount">0</span>)</button>
+          <label style="font-size:13px; color:#475569; cursor:pointer;"><input type="checkbox" id="skipNoPhoneCheck" checked="" onchange="renderConverterRows(parsedContacts)"> रिकामे वगळा</label>
+          <button class="btn btn-amber" type="button" id="quickDupBtn" style="display: none;" onclick="openDuplicatesTab()">⚠️ डबल (<span id="quickDupCount">0</span>)</button>
         </div>
       </div>
 
-      <!-- Sample Test & HTML Save -->
-      <details class="adv-details" style="margin-bottom:12px;">
-        <summary>🧪 १-२ कॉन्टॅक्ट्स टेस्ट करा किंवा अपडेटेड HTML फाईल सेव्ह करा</summary>
+      <details class="adv-details" style="margin-bottom:12px;" open="">
+        <summary>🧪 टेस्ट डाउनलोड किंवा अपडेटेड डेटाबेस टूल सेव्ह करा</summary>
         <div style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap;">
-          <button class="btn btn-outline" type="button" onclick="downloadSelectedTestVCF()">🧪 टिक केलेले टेस्ट डाउनलोड (<span id="selectedTestCount">0</span>)</button>
-          <button class="btn btn-outline" type="button" onclick="previewSelectedTestVCF()">👁️ Sample Raw कोड (<span id="selectedTestCount2">0</span>)</button>
+          <button class="btn btn-outline" type="button" onclick="downloadSelectedTestVCF()">🧪 टेस्ट डाउनलोड (<span id="selectedTestCount">0</span>)</button>
+          <button class="btn btn-outline" type="button" onclick="previewSelectedTestVCF()">👁️ Raw कोड (<span id="selectedTestCount2">0</span>)</button>
           <button class="btn btn-outline" type="button" onclick="clearAllTestSelections()">🔄 निवड रिसेट</button>
-          <button class="btn btn-outline" type="button" onclick="downloadUpdatedHtmlFile()">💾 अपडेटेड टूल सेव्ह करा</button>
+          <button class="btn btn-outline" type="button" onclick="downloadCleanToolWithDatabase()">💾 टूल सेव्ह करा (फक्त डेटाबेस)</button>
         </div>
       </details>
 
       <div id="sampleRawWrap" style="display:none; margin-bottom:12px;">
         <div style="display:flex; justify-content:space-between; align-items:center; background:#1e293b; color:#fff; padding:8px 12px; border-radius:8px 8px 0 0;">
-          <strong style="font-size:12px;">निवडलेल्या कॉन्टॅक्ट्सचा Raw VCF कोड:</strong>
-          <button class="btn btn-amber" style="padding:4px 8px; font-size:11px;" onclick="document.getElementById('sampleRawWrap').style.display='none'">बंद करा ✖</button>
+          <strong style="font-size:12px;">Sample Raw VCF:</strong>
+          <button class="btn btn-amber" style="padding:4px 8px; font-size:11px;" onclick="document.getElementById('sampleRawWrap').style.display='none'">✖</button>
         </div>
         <div id="sampleRawBox" class="raw-box" style="margin-top:0; border-radius:0 0 8px 8px;"></div>
       </div>
@@ -447,7 +432,7 @@
         <table id="convTable">
           <thead>
             <tr>
-              <th style="width:44px; text-align:center;" title="टेस्टसाठी निवडा">टेस्ट</th>
+              <th style="width:44px; text-align:center;">टेस्ट</th>
               <th style="width:45px;">क्र.</th>
               <th>मूळ नाव</th>
               <th class="edit-col">नवीन नाव (वर व खाली)</th>
@@ -459,44 +444,29 @@
       </div>
     </div>
 
-    <!-- STEP 3: PREVIEW & DOWNLOAD -->
-    <div class="card" id="step3Card" style="display:none; background:#f0fdf4; border-color:#86efac;">
-      <div class="step-title"><span class="step-badge" style="background:var(--success);">३</span> खात्री करा आणि नवीन फाईल डाउनलोड करा</div>
-      <p style="font-size:13px; color:#166534; margin:0 0 12px;">तुमचे सर्व कॉन्टॅक्ट्स, मोबाईल नंबर आणि जुने फोटो सुरक्षित आहेत. खालील बटनावर क्लिक करून नवीन फाईल डाउनलोड करा.</p>
+    <div class="card" id="step3Card" style="display: none; background: rgb(240, 253, 244); border-color: rgb(134, 239, 172);">
+      <div class="step-title"><span class="step-badge" style="background:var(--success);">३</span> खात्री करा आणि फाईल डाउनलोड करा</div>
       <div style="display:flex; gap:10px; flex-wrap:wrap;">
         <button class="btn btn-green btn-lg" onclick="downloadOutputVCF()">⬇️ नवीन मराठी VCF फाईल डाउनलोड करा</button>
-        <button class="btn btn-outline btn-lg" onclick="openOutputPreview()">📱 कॉल स्क्रीन कशी दिसेल ते पहा</button>
+        <button class="btn btn-outline btn-lg" onclick="openOutputPreview()">📱 कॉल स्क्रीन पहा</button>
       </div>
     </div>
   </div>
-
   <!-- TAB 2: DUPLICATES -->
   <div id="duplicates" class="tab-content">
     <div class="card">
-      <div id="dupEmpty" style="text-align:center; padding:30px; color:var(--muted);">
-        आधी <strong>"१. नावे बदला"</strong> टॅबमध्ये VCF फाईल निवडा; एकाच नंबरवर दोन नावे असल्यास ती येथे दिसतील.
-      </div>
-
-      <div id="dupContent" style="display:none;">
+      <div id="dupEmpty" style="text-align: center; padding: 30px; color: var(--muted); display: block;">तुमच्या फाईलमध्ये कोणतेही डबल कॉन्टॅक्ट्स नाहीत.</div>
+      <div id="dupContent" style="display: none;">
         <div class="toolbar">
-          <span class="stat-pill" id="dupSummary">एकूण डबल नंबर गट: 0</span>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button class="btn btn-amber" onclick="mergeAllDuplicates()">✨ सर्व डबल कॉन्टॅक्ट्स एकत्र (Merge) करा</button>
-            <button class="btn btn-green" onclick="downloadOutputVCF()">⬇️ VCF डाउनलोड करा</button>
+          <span class="stat-pill" id="dupSummary">एकूण डबल नंबर गट: 159</span>
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-amber" onclick="mergeAllDuplicates()">✨ सर्व एकत्र करा</button>
+            <button class="btn btn-green" onclick="downloadOutputVCF()">⬇️ डाउनलोड</button>
           </div>
         </div>
-        <p style="font-size:12px; color:var(--muted); margin-top:0;">टीप: एकत्र (Merge) केल्यास जुना फोटो आणि दोन्ही कार्ड्सचे नंबर सुरक्षित राहतात.</p>
-
         <div class="table-wrap">
           <table>
-            <thead>
-              <tr>
-                <th>क्र.</th>
-                <th>मोबाईल नंबर</th>
-                <th>सापडलेली सर्व नावे</th>
-                <th class="edit-col">अंतिम ठेवायचे नाव</th>
-              </tr>
-            </thead>
+            <thead><tr><th>क्र.</th><th>नंबर</th><th>नावे</th><th class="edit-col">अंतिम नाव</th></tr></thead>
             <tbody id="dupBody"></tbody>
           </table>
         </div>
@@ -504,67 +474,43 @@
     </div>
   </div>
 
-  <!-- TAB 3: OUTPUT PREVIEW -->
+  <!-- TAB 3: PREVIEW -->
   <div id="preview" class="tab-content">
     <div class="card">
-      <div id="previewEmpty" style="text-align:center; padding:30px; color:var(--muted);">
-        आधी <strong>"१. नावे बदला"</strong> टॅबमध्ये VCF फाईल निवडा.
-      </div>
-
+      <div id="previewEmpty" style="text-align: center; padding: 30px; color: var(--muted); display: block;">आधी <b>"१. नावे बदला"</b> मध्ये फाईल निवडा.</div>
       <div id="previewContent" style="display:none;">
         <div class="toolbar">
-          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <div style="display:flex; gap:6px;">
             <button class="btn" id="btnPhoneView" onclick="togglePreviewMode('phone')">📱 कॉल स्क्रीन</button>
-            <button class="btn btn-outline" id="btnTableView" onclick="togglePreviewMode('table')">📋 साधी यादी</button>
-            <button class="btn btn-outline" id="btnRawView" onclick="togglePreviewMode('raw')">💻 Raw कोड</button>
+            <button class="btn btn-outline" id="btnTableView" onclick="togglePreviewMode('table')">📋 यादी</button>
+            <button class="btn btn-outline" id="btnRawView" onclick="togglePreviewMode('raw')">💻 Raw</button>
           </div>
-          <button class="btn btn-green" onclick="downloadOutputVCF()">⬇️ VCF डाउनलोड करा</button>
+          <button class="btn btn-green" onclick="downloadOutputVCF()">⬇️ डाउनलोड</button>
         </div>
-
         <div id="previewPhone" class="phone-grid"></div>
-
         <div id="previewTableWrap" class="table-wrap" style="display:none;">
           <table>
-            <thead>
-              <tr>
-                <th>क्र.</th>
-                <th>वरचे नाव (मुख्य)</th>
-                <th>खालचे नाव (दुसरी ओळ)</th>
-                <th>मोबाईल नंबर</th>
-              </tr>
-            </thead>
+            <thead><tr><th>क्र.</th><th>वरचे नाव</th><th>खालचे नाव</th><th>नंबर</th></tr></thead>
             <tbody id="previewTableBody"></tbody>
           </table>
         </div>
-
         <div id="previewRaw" class="raw-box" style="display:none;"></div>
       </div>
     </div>
   </div>
 
-  <!-- TAB 4: NO NAME CONTACTS -->
+  <!-- TAB 4: NO NAME -->
   <div id="noname" class="tab-content">
     <div class="card">
-      <div id="noNameEmpty" style="text-align:center; padding:30px; color:var(--muted);">
-        आधी <strong>"१. नावे बदला"</strong> टॅबमध्ये VCF फाईल निवडा; नाव नसलेले नंबर येथे दिसतील.
-      </div>
-
-      <div id="noNameContent" style="display:none;">
+      <div id="noNameEmpty" style="text-align: center; padding: 30px; color: var(--muted); display: block;">आधी <b>"१. नावे बदला"</b> मध्ये फाईल निवडा.</div>
+      <div id="noNameContent" style="display: none;">
         <div class="toolbar">
-          <span class="stat-pill" id="noNameSummary">नाव नसलेले नंबर: 0</span>
-          <button class="btn btn-green" onclick="downloadOutputVCF()">⬇️ VCF डाउनलोड करा</button>
+          <span class="stat-pill" id="noNameSummary">नाव नसलेले: 3</span>
+          <button class="btn btn-green" onclick="downloadOutputVCF()">⬇️ डाउनलोड</button>
         </div>
-
         <div class="table-wrap">
           <table>
-            <thead>
-              <tr>
-                <th>क्र.</th>
-                <th>मोबाईल नंबर</th>
-                <th class="edit-col">नवीन नाव द्या (पर्यायी)</th>
-                <th>रूपांतरित प्रिव्ह्यू</th>
-              </tr>
-            </thead>
+            <thead><tr><th>क्र.</th><th>नंबर</th><th class="edit-col">नवीन नाव</th><th>प्रिव्ह्यू</th></tr></thead>
             <tbody id="noNameBody"></tbody>
           </table>
         </div>
@@ -572,73 +518,47 @@
     </div>
   </div>
 
-  <!-- TAB 5: EXTERNAL VCF VIEWER -->
+  <!-- TAB 5: VIEWER -->
   <div id="viewer" class="tab-content">
     <div class="card">
       <div class="upload-zone" style="background:#f0fdf4; border-color:#86efac;">
-        <p style="margin:0 0 10px; font-size:14px; font-weight:600; color:#166534;">कोणतीही .vcf फाईल इम्पोर्ट करण्यापूर्वी तिच्यातील नावे व फोटो तपासा:</p>
-        <label for="viewerInput" class="upload-btn-label" style="background:var(--success);">🔍 तपासण्यासाठी .vcf फाईल निवडा</label>
-        <input type="file" id="viewerInput" accept=".vcf,text/vcard,text/x-vcard" />
-        <div id="viewStatus" style="margin-top:8px; font-size:13px; color:#15803d; font-weight:600;"></div>
+        <label for="viewerInput" class="upload-btn-label" style="background:var(--success);">🔍 तपासण्यासाठी .vcf निवडा</label>
+        <input type="file" id="viewerInput" accept=".vcf,text/vcard,text/x-vcard">
+        <div id="viewStatus" style="margin-top:8px; font-size:13px; color:#15803d; font-weight:600;">✅ तपासलेली फाईल: contacts_marathi_v2.1 (1).vcf (v2.1)</div>
       </div>
-
-      <div class="toolbar" id="viewControls" style="display:none; margin-top:14px;">
-        <span class="stat-pill" id="viewCount">एकूण कॉन्टॅक्ट्स: 0</span>
-        <input type="text" id="viewSearch" class="search-input" placeholder="नाव किंवा नंबर शोधा..." onkeyup="filterViewer()" />
+      <div class="toolbar" id="viewControls" style="display: flex; margin-top: 14px;">
+        <span class="stat-pill" id="viewCount">एकूण: 559</span>
+        <input type="text" id="viewSearch" class="search-input" placeholder="शोधा..." onkeyup="filterViewer()">
       </div>
-
-      <div class="table-wrap" id="viewTableWrap" style="display:none;">
-        <table id="viewTable">
-          <thead>
-            <tr>
-              <th>क्र.</th>
-              <th>वरचे नाव (FN)</th>
-              <th>खालचे नाव (ORG)</th>
-              <th>फोन नंबर (TEL)</th>
-            </tr>
-          </thead>
+      <div class="table-wrap" id="viewTableWrap" style="display: block;">
+        <table>
+          <thead><tr><th>क्र.</th><th>वरचे नाव</th><th>खालचे नाव</th><th>नंबर</th></tr></thead>
           <tbody id="viewBody"></tbody>
         </table>
       </div>
     </div>
   </div>
 
-  <!-- TAB 6: USER MANUAL / PDF -->
+  <!-- TAB 6: GUIDE -->
   <div id="manual" class="tab-content">
     <div class="card">
       <div class="toolbar no-print">
-        <span class="stat-pill">📖 वापरण्यासाठी सोपी माहिती</span>
-        <button class="btn btn-green" onclick="window.print()">📄 PDF सेव्ह करा / Print</button>
+        <span class="stat-pill">📖 माहिती</span>
+        <button class="btn btn-green" onclick="window.print()">📄 Print / PDF</button>
       </div>
-
       <div class="manual-card">
-        <h3>पायरी १: जुन्या मोबाईलमधून कॉन्टॅक्ट फाईल कशी काढावी?</h3>
+        <h3>वापरण्याची पद्धत</h3>
         <ul>
-          <li>तुमच्या मोबाईलमधील <b>Contacts ॲप ➔ Settings ➔ Export to .vcf file</b> वर क्लिक करा.</li>
-          <li>तयार झालेली <code>.vcf</code> फाईल या टूलच्या <b>"१. नावे बदला"</b> टॅबमधील निळ्या बटनावर क्लिक करून निवडा.</li>
-        </ul>
-      </div>
-
-      <div class="manual-card">
-        <h3>पायरी २: नावे तपासणे आणि डबल नंबर काढणे</h3>
-        <ul>
-          <li>फाईल निवडताच सर्व नावे आपोआप मराठी व English मध्ये दिसू लागतील.</li>
-          <li>तुम्हाला एखादे नाव बदलायचे असल्यास त्यावर क्लिक करून थेट टाइप करा — टूल तो शब्द कायमचा लक्षात ठेवेल.</li>
-          <li><b>"२. डबल नंबर"</b> टॅबमध्ये जाऊन एकाच नंबरचे डबल कॉन्टॅक्ट्स एका क्लिकवर एकत्र (Merge) करा; तुमचे फोटो व नंबर सुरक्षित राहतील.</li>
-        </ul>
-      </div>
-
-      <div class="manual-card">
-        <h3>पायरी ३: नवीन फाईल मोबाईलमध्ये कशी टाकावी?</h3>
-        <ul>
-          <li><b>⬇️ नवीन मराठी VCF फाईल डाउनलोड करा</b> या हिरव्या बटनावर क्लिक करा.</li>
-          <li>मोबाईलच्या <b>Contacts ॲप ➔ Fix & manage ➔ Import from file</b> मधून डाउनलोड केलेली नवीन फाईल निवडा.</li>
+          <li><b>१. फाईल निवडा:</b> तुमची .vcf फाईल निवडा.</li>
+          <li><b>२. लाईव्ह एडिट व Apply All:</b> नाव दुरुस्त करताच खाली दिसणाऱ्या <b>✨ Apply All</b> बटनावर क्लिक करून सर्व समान नावांना लागू करा.</li>
+          <li><b>३. टूल सेव्ह करा:</b> तुमचा अपडेटेड डेटाबेस सेव्ह करण्यासाठी <b>💾 टूल सेव्ह करा</b> वापरा (यात फक्त शब्दकोश सेव्ह होतो, जुना VCF डेटा नाही).</li>
         </ul>
       </div>
     </div>
   </div>
 </div>
-<script>
+
+<script id="appLogicScript">
   let parsedContacts = [];
   let duplicateGroups = [];
   let viewerContacts = [];
@@ -647,19 +567,29 @@
   let detectedVersion = '2.1';
   let targetVersionSetting = 'auto';
 
+  const savedBaseEnToMr = {"sai":"साई","dhavale":"धवले","deeksha":"दिक्षा","ghegde":"घेगडे","prachi":"प्राची","mande":"मांडे","pruthviraj":"पृथ्वीराज","adhar":"आधार","centre":"केंद्र","prashant":"प्रशांत","yenare":"येनरे","ji":"जी","vanshavi":"वैष्णवी","todkar":"तोडकर","monika":"मोनिका","sukanya":"सुकन्या","bhujbal":"भुजबळ","nirmal":"निर्मल","aqua":"अक्वा","kawade":"कवडे","gauri":"गौरी","madne":"मदने","bharti":"भारती","pawar":"पवार","aditya":"अदित्या","benke":"बनके","tai":"ताई","mavshi":"मावशी","tejal":"तेजल","mule":"मुळे","ncc":"एनसीसी","tanmay":"तन्मय","omkar":"ओंकार","bhalerav":"भालेराव","mavashi":"मावशी","kotul":"कोतुळ","kiran":"किरण","dalvi":"दळवी","hp":"एचपी","gas":"गॅस","abhishek":"अभिषेक","mhske":"म्हस्के","mhaske":"म्हस्के","bsnl":"बिएसएनएल","nitin":"नितीन","gavali":"गवळी","rahul":"राहुल","raju":"राजू","xyz":"एक्सवायजेड","nivrutti":"निवृत्ती","bodke":"बोडके","saylu":"सायलु","dada":"दादा","gotya":"गोट्या","raut":"राऊत","kaki":"काकी","cyber":"सायबर","hande":"हांडे","sharada":"शारदा","bhor":"भोर","supriya":"सुप्रिया","vahini":"वहिनी","call":"कॉल","mangal":"मंगल","atya":"आत्या","gavli":"गवळी","jyoti":"ज्योती","borade":"बोराडे","my":"माय","number":"नंबर","vishal":"विशाल","al":"एएल","entertainment":"एंटरटेनमेंट"};
+  const savedBaseMrToEn = {"साई":"Sai","धवले":"Dhavale","दिक्षा":"Deeksha","घेगडे":"Ghegde","प्राची":"Prachi","मांडे":"Mande","पृथ्वीराज":"Pruthviraj","आधार":"Adhar","केंद्र":"Centre","प्रशांत":"Prashant","येनरे":"Yenare","जी":"Ji","वैष्णवी":"Vanshavi","तोडकर":"Todkar","मोनिका":"Monika","सुकन्या":"Sukanya","भुजबळ":"Bhujbal","निर्मल":"Nirmal","अक्वा":"Aqua","कवडे":"Kawade","गौरी":"Gauri","मदने":"Madne","भारती":"Bharti","पवार":"Pawar","अदित्या":"Aditya","बनके":"Benke","ताई":"Tai","मावशी":"Mavashi","तेजल":"Tejal","मुळे":"Mule","एनसीसी":"Ncc","तन्मय":"Tanmay","ओंकार":"Omkar","भालेराव":"Bhalerav","कोतुळ":"Kotul","किरण":"Kiran","दळवी":"Dalvi","एचपी":"HP","गॅस":"Gas","अभिषेक":"Abhishek","म्हस्के":"Mhaske","बिएसएनएल":"Bsnl","नितीन":"Nitin","गवळी":"Gavali","राहुल":"Rahul","राजू":"Raju","एक्सवायजेड":"Xyz","निवृत्ती":"Nivrutti","बोडके":"Bodke","सायलु":"Saylu","दादा":"Dada","गोट्या":"Gotya","राऊत":"Raut","काकी":"Kaki","सायबर":"Cyber","हांडे":"Hande","शारदा":"Sharada","भोर":"Bhor","सुप्रिया":"Supriya","वहिनी":"Vahini","कॉल":"Call","मंगल":"Mangal","आत्या":"Atya","ज्योती":"Jyoti","बोराडे":"Borade","माय":"My","नंबर":"Number","विशाल":"Vishal","एएल":"AL","एंटरटेनमेंट":"entertainment","प्रशंत":"Prashant","12थ":"Th","12वी":"Th","मुले":"Mule","(एनसीसी)":"Ncc","अभिशेक":"Abhishek"};
+
   let customDict = {};
   let customMrToEnDict = {};
   try {
-    customDict = JSON.parse(localStorage.getItem('vcf_custom_marathi_dict') || '{}');
-    customMrToEnDict = JSON.parse(localStorage.getItem('vcf_custom_mr_to_en_dict') || '{}');
+    const storedEnToMr = JSON.parse(localStorage.getItem('vcf_custom_marathi_dict') || '{}');
+    const storedMrToEn = JSON.parse(localStorage.getItem('vcf_custom_mr_to_en_dict') || '{}');
+    delete storedEnToMr['th'];
+    delete storedEnToMr['(ncc)'];
+    Object.keys(storedEnToMr).forEach(k => {
+      storedEnToMr[k] = String(storedEnToMr[k]).replace(/[()\[\]{}]/g, '').trim();
+    });
+    customDict = Object.assign({}, savedBaseEnToMr, storedEnToMr);
+    customMrToEnDict = Object.assign({}, savedBaseMrToEn, storedMrToEn);
+    localStorage.setItem('vcf_custom_marathi_dict', JSON.stringify(customDict));
   } catch (e) {
-    customDict = {};
-    customMrToEnDict = {};
+    customDict = Object.assign({}, savedBaseEnToMr);
+    customMrToEnDict = Object.assign({}, savedBaseMrToEn);
   }
-
   function addCustomDictWord() {
-    const en = document.getElementById('customEnInput').value.trim().toLowerCase();
-    const mr = document.getElementById('customMrInput').value.trim();
+    const en = document.getElementById('customEnInput').value.trim().toLowerCase().replace(/[^a-z]/g, '');
+    const mr = document.getElementById('customMrInput').value.trim().replace(/[()\[\]{}]/g, '').replace(/\s+/g, ' ');
     if (!en || !mr) {
       alert('कृपया English आणि मराठी दोन्ही शब्द टाका (उदा. vishal आणि विशाल).');
       return;
@@ -676,7 +606,7 @@
 
     if (parsedContacts.length > 0) {
       parsedContacts.forEach(c => {
-        if (c.hasName) {
+        if (c.hasName && !c.manualEdited) {
           const pair = getTopAndBottom(c.originalName);
           c.topName = pair.top;
           c.bottomName = pair.bottom;
@@ -714,9 +644,7 @@
     targetVersionSetting = document.getElementById('targetVersionSelect').value;
     if (parsedContacts.length > 0) {
       updateSummaryStrip();
-      if (document.getElementById('preview').classList.contains('active')) {
-        renderPreviewData();
-      }
+      if (document.getElementById('preview').classList.contains('active')) renderPreviewData();
       refreshSampleRawIfOpen();
     }
   }
@@ -741,7 +669,7 @@
     document.getElementById('optMrEn').classList.toggle('selected', mode === 'mr-en');
     if (parsedContacts.length > 0) {
       parsedContacts.forEach(c => {
-        if (c.hasName) {
+        if (c.hasName && !c.manualEdited) {
           const pair = getTopAndBottom(c.originalName);
           c.topName = pair.top;
           c.bottomName = pair.bottom;
@@ -756,37 +684,31 @@
   function formatSinglePhone(rawNum) {
     if (!rawNum) return "";
     if (currentPhoneFormat === 'keep_original') return rawNum.trim();
-
     const trimmed = rawNum.trim();
     const digitsOnly = trimmed.replace(/\D/g, '');
-
     if (digitsOnly.length === 10 && /^[6-9]/.test(digitsOnly)) {
       if (currentPhoneFormat === 'plus91_compact') return `+91${digitsOnly}`;
       if (currentPhoneFormat === 'plus91_space') return `+91 ${digitsOnly.slice(0, 5)} ${digitsOnly.slice(5)}`;
       if (currentPhoneFormat === 'ten_digit') return digitsOnly;
     }
-
     if (digitsOnly.length === 11 && digitsOnly.startsWith('0') && /^[6-9]/.test(digitsOnly.slice(1))) {
       const ten = digitsOnly.slice(1);
       if (currentPhoneFormat === 'plus91_compact') return `+91${ten}`;
       if (currentPhoneFormat === 'plus91_space') return `+91 ${ten.slice(0, 5)} ${ten.slice(5)}`;
       if (currentPhoneFormat === 'ten_digit') return ten;
     }
-
     if (digitsOnly.length === 12 && digitsOnly.startsWith('91') && /^[6-9]/.test(digitsOnly.slice(2))) {
       const ten = digitsOnly.slice(2);
       if (currentPhoneFormat === 'plus91_compact') return `+91${ten}`;
       if (currentPhoneFormat === 'plus91_space') return `+91 ${ten.slice(0, 5)} ${ten.slice(5)}`;
       if (currentPhoneFormat === 'ten_digit') return ten;
     }
-
     return trimmed;
   }
 
   function applyPhoneFormatToAll() {
     parsedContacts.forEach(c => {
-      const formattedList = c.rawPhones.map(p => formatSinglePhone(p));
-      c.phones = [...new Set(formattedList)];
+      c.phones = [...new Set(c.rawPhones.map(p => formatSinglePhone(p)))];
     });
   }
 
@@ -812,12 +734,11 @@
   function isValidName(name) {
     if (!name) return false;
     const cleaned = name.replace(/\uFFFD/g, '').replace(/^[,;\s]+|[,;\s]+$/g, '').trim();
-    if (!cleaned || /^[0-9+\-()\s.*#]+$/.test(cleaned)) return false;
-    return true;
+    return Boolean(cleaned && !/^[0-9+\-()\s.*#]+$/.test(cleaned));
   }
 
   function cleanDisplayName(name) {
-    return name.replace(/\uFFFD/g, '').replace(/^[,;\s]+/, '').trim();
+    return name.replace(/\uFFFD/g, '').replace(/^[,;\s]+/, '').replace(/\s+/g, ' ').trim();
   }
 
   function getTopAndBottom(orig) {
@@ -830,9 +751,10 @@
   }
 
   function englishToMarathi(text) {
-    let preprocessed = text
+    let preprocessed = cleanDisplayName(text)
       .replace(/\bALentertainment\b/gi, 'AL entertainment')
-      .replace(/\bfriendzchat\b/gi, 'friendz chat');
+      .replace(/\bfriendzchat\b/gi, 'friendz chat')
+      .replace(/\b(\d+)(st|nd|rd|th)\b/gi, '$1वी');
 
     return preprocessed.split(/(\s+|[^a-zA-Z]+)/).map(word => {
       if (!/^[a-zA-Z]+$/.test(word)) return word;
@@ -853,7 +775,7 @@
       "aaji": "आजी", "dhanshri": "धनश्री", "dhanashri": "धनश्री", "madhuri": "माधुरी",
       "shubhangi": "शुभांगी", "vahini": "वहिनी", "pranjli": "प्रांजली", "pranjali": "प्रांजली",
       "sangita": "संगीता", "sangeeta": "संगीता", "kaku": "काकू", "mangesh": "मंगेश",
-      "kale": "काळे", "vanshavi": "वंशावी", "sonali": "सोनाली", "sate": "साते",
+      "kale": "काळे", "vanshavi": "वैष्णवी", "sonali": "सोनाली", "sate": "साते",
       "kokangav": "कोकणगाव", "kokangaon": "कोकणगाव", "aasha": "आशा", "asha": "आशा",
       "rail": "रेल", "enquiry": "इन्क्वायरी", "idea": "आयडिया", "didi": "दिदी",
       "mauli": "माऊली", "sharvari": "शर्वरी", "niku": "निकू", "priyanka": "प्रियांका",
@@ -933,11 +855,8 @@
             }
           }
           if (!vowelFound) {
-            if ((eng === 'n' || eng === 'm') && i < w.length) {
-              res += 'ं';
-            } else {
-              res += (i < w.length) ? (mar + '्') : mar;
-            }
+            if ((eng === 'n' || eng === 'm') && i < w.length) res += 'ं';
+            else res += (i < w.length) ? (mar + '्') : mar;
           }
           matched = true;
           isStart = false;
@@ -958,8 +877,9 @@
     }
     return res;
   }
+
   function marathiToEnglish(text) {
-    return text.split(/(\s+)/).map(part => {
+    return cleanDisplayName(text).split(/(\s+)/).map(part => {
       if (!/[\u0900-\u097F]/.test(part)) return part;
       const eng = transliterateMrToEn(part);
       return eng.charAt(0).toUpperCase() + eng.slice(1);
@@ -987,20 +907,8 @@
     };
     if (dict[word]) return dict[word];
 
-    const indepVowels = { 
-      'अ': 'a', 'आ': 'aa', 'इ': 'i', 'ई': 'i', 
-      'उ': 'u', 'ऊ': 'u', 'ऋ': 'ru', 'ए': 'e', 
-      'ऐ': 'ai', 'ओ': 'o', 'औ': 'au', 'अं': 'am', 
-      'अः': 'aha', 'ॲ': 'a', 'ऑ': 'o' 
-    };
-
-    const matras = { 
-      'ा': 'a', 'ि': 'i', 'ी': 'i', 
-      'ु': 'u', 'ू': 'u', 'ृ': 'ru', 
-      'े': 'e', 'ै': 'ai', 'ो': 'o', 
-      'ौ': 'au', '\u0945': 'a', '\u0949': 'o', 'ॅ': 'a', 'ॉ': 'o' 
-    };
-
+    const indepVowels = { 'अ': 'a', 'आ': 'aa', 'इ': 'i', 'ई': 'i', 'उ': 'u', 'ऊ': 'u', 'ऋ': 'ru', 'ए': 'e', 'ऐ': 'ai', 'ओ': 'o', 'औ': 'au', 'अं': 'am', 'अः': 'aha', 'ॲ': 'a', 'ऑ': 'o' };
+    const matras = { 'ा': 'a', 'ि': 'i', 'ी': 'i', 'ु': 'u', 'ू': 'u', 'ृ': 'ru', 'े': 'e', 'ै': 'ai', 'ो': 'o', 'ौ': 'au', '\u0945': 'a', '\u0949': 'o', 'ॅ': 'a', 'ॉ': 'o' };
     const consonants = {
       'क': 'k', 'ख': 'kh', 'ग': 'g', 'घ': 'gh', 'ङ': 'ng', 'च': 'ch', 'छ': 'chh', 'ज': 'j', 'झ': 'jh', 'ञ': 'ny',
       'ट': 't', 'ठ': 'th', 'ड': 'd', 'ढ': 'dh', 'ण': 'n', 'त': 't', 'थ': 'th', 'द': 'd', 'ध': 'dh', 'न': 'n',
@@ -1047,7 +955,6 @@
     }
     return res;
   }
-
   function decodeVCFValue(val) {
     if (!val) return "";
     let clean = val.replace(/=\r?\n/g, '');
@@ -1089,15 +996,11 @@
     if (!value) return '';
     const hasNonAscii = /[^\x20-\x7E]/.test(value);
     if (version === '2.1') {
-      if (hasNonAscii) {
-        return `${propName};CHARSET=UTF-8;ENCODING=QUOTED-PRINTABLE:${encodeQuotedPrintableUTF8(value)}`;
-      }
+      if (hasNonAscii) return `${propName};CHARSET=UTF-8;ENCODING=QUOTED-PRINTABLE:${encodeQuotedPrintableUTF8(value)}`;
       return `${propName}:${value}`;
     }
     if (version === '3.0') {
-      if (hasNonAscii) {
-        return `${propName};CHARSET=UTF-8:${value}`;
-      }
+      if (hasNonAscii) return `${propName};CHARSET=UTF-8:${value}`;
       return `${propName}:${value}`;
     }
     return `${propName}:${value}`;
@@ -1107,10 +1010,7 @@
     const verMatch = vcfText.match(/^VERSION:\s*([^\r\n]+)/im);
     detectedVersion = verMatch ? verMatch[1].trim() : '2.1';
 
-    const unfolded = vcfText
-      .replace(/=\r?\n/g, '')
-      .replace(/\r?\n[ \t]/g, '');
-
+    const unfolded = vcfText.replace(/=\r?\n/g, '').replace(/\r?\n[ \t]/g, '');
     const cards = unfolded.split(/BEGIN:VCARD/i).slice(1);
     const results = [];
 
@@ -1127,30 +1027,22 @@
         const fullProp = line.substring(0, colonIdx).toUpperCase();
         const baseProp = fullProp.split(';')[0].replace(/^ITEM\d+\./, '');
 
-        if (baseProp === 'PHOTO') {
-          photos.push(line);
-          return;
-        }
+        if (baseProp === 'PHOTO') { photos.push(line); return; }
 
         let rawVal = line.substring(colonIdx + 1).trim();
-        if (baseProp === 'TEL' && /^tel:/i.test(rawVal)) {
-          rawVal = rawVal.replace(/^tel:/i, '');
-        }
+        if (baseProp === 'TEL' && /^tel:/i.test(rawVal)) rawVal = rawVal.replace(/^tel:/i, '');
         const val = decodeVCFValue(rawVal);
 
         if (baseProp === 'FN') fn = val;
         else if (baseProp === 'N') n = val;
-        else if (baseProp === 'ORG') org = val.replace(/;/g, ' ').trim();
+        else if (baseProp === 'ORG') org = val.replace(/;/g, ' ').replace(/\s+/g, ' ').trim();
         else if (baseProp === 'TEL' && val && !tels.includes(val)) tels.push(val);
         else if (baseProp === 'EMAIL' && val) emails.push(val);
       });
 
       if (!fn && n) fn = n.split(';').filter(Boolean).reverse().join(' ').trim();
       let fromOrg = false;
-      if (!isValidName(fn) && isValidName(org)) {
-        fn = org;
-        fromOrg = true;
-      }
+      if (!isValidName(fn) && isValidName(org)) { fn = org; fromOrg = true; }
 
       const hasName = isValidName(fn);
       const displayOrig = hasName ? cleanDisplayName(fn) : "";
@@ -1161,6 +1053,7 @@
         results.push({
           id: results.length,
           selectedForTest: false,
+          manualEdited: false,
           hasName: hasName,
           fromOrg: fromOrg,
           originalName: displayOrig,
@@ -1178,109 +1071,6 @@
     return results;
   }
 
-  function fetchGoogleMarathiWord(word) {
-    return new Promise(resolve => {
-      const clean = word.toLowerCase().replace(/[^a-z]/g, '');
-      if (!clean) return resolve(word);
-      if (customDict[clean]) return resolve(customDict[clean]);
-
-      const cbName = 'gtCb_' + Math.random().toString(36).substring(2, 10);
-      const script = document.createElement('script');
-      let done = false;
-
-      const cleanup = () => {
-        if (done) return;
-        done = true;
-        delete window[cbName];
-        if (script.parentNode) script.parentNode.removeChild(script);
-      };
-
-      const timer = setTimeout(() => {
-        cleanup();
-        resolve(transliterateEnToMr(clean));
-      }, 3000);
-
-      window[cbName] = function(data) {
-        clearTimeout(timer);
-        cleanup();
-        if (data && data[0] === 'SUCCESS' && data[1] && data[1][0] && data[1][0][1] && data[1][0][1][0]) {
-          const mrWord = data[1][0][1][0];
-          customDict[clean] = mrWord;
-          customMrToEnDict[mrWord] = clean.charAt(0).toUpperCase() + clean.slice(1);
-          resolve(mrWord);
-        } else {
-          resolve(transliterateEnToMr(clean));
-        }
-      };
-
-      script.onerror = () => {
-        clearTimeout(timer);
-        cleanup();
-        resolve(transliterateEnToMr(clean));
-      };
-
-      script.src = `https://google.com{encodeURIComponent(clean)}&itc=mr-t-i0-und&num=1&cp=0&cs=1&ie=utf-8&oe=utf-8&cb=${cbName}`;
-      document.head.appendChild(script);
-    });
-  }
-
-  async function runGoogleTransliterationAll() {
-    if (parsedContacts.length === 0) return;
-    const btn = document.getElementById('btnGoogleSync');
-    const statusEl = document.getElementById('convStatus');
-    if (btn) {
-      btn.disabled = true;
-      btn.textContent = '⏳ Google मराठी रूपांतरण सुरू...';
-    }
-
-    const englishWords = new Set();
-    parsedContacts.forEach(c => {
-      if (c.hasName && c.originalName) {
-        c.originalName.split(/\s+/).forEach(w => {
-          const clean = w.toLowerCase().replace(/[^a-z]/g, '');
-          if (clean.length >= 2 && !customDict[clean]) {
-            englishWords.add(clean);
-          }
-        });
-      }
-    });
-
-    const wordsArray = Array.from(englishWords);
-    const batchSize = 10;
-    for (let i = 0; i < wordsArray.length; i += batchSize) {
-      const batch = wordsArray.slice(i, i + batchSize);
-      await Promise.all(batch.map(w => fetchGoogleMarathiWord(w)));
-      if (statusEl) {
-        statusEl.textContent = `🌐 Google मराठी रूपांतरण सुरू आहे... (${Math.min(i + batchSize, wordsArray.length)} / ${wordsArray.length} शब्द पूर्ण)`;
-      }
-    }
-
-    try {
-      localStorage.setItem('vcf_custom_marathi_dict', JSON.stringify(customDict));
-      localStorage.setItem('vcf_custom_mr_to_en_dict', JSON.stringify(customMrToEnDict));
-    } catch (e) {}
-
-    parsedContacts.forEach(c => {
-      if (c.hasName) {
-        const pair = getTopAndBottom(c.originalName);
-        c.topName = pair.top;
-        c.bottomName = pair.bottom;
-      }
-    });
-
-    filterConverterTable();
-    detectDuplicateGroups();
-    updateSummaryStrip();
-    refreshSampleRawIfOpen();
-
-    if (btn) {
-      btn.disabled = false;
-      btn.textContent = '🌐 सर्व नावे Google मराठीत अचूक करा';
-    }
-    if (statusEl) {
-      statusEl.textContent = `✅ सर्व ${parsedContacts.length} कॉन्टॅक्ट्स अचूक मराठीत रूपांतरित झाले आहेत! खाली तपासा किंवा डाउनलोड करा.`;
-    }
-  }
   function getContactPhotoDataUrl(contact) {
     if (!contact || !contact.photos || contact.photos.length === 0) return null;
     const rawLine = contact.photos[0];
@@ -1289,10 +1079,7 @@
 
     const propHeader = rawLine.substring(0, colonIdx).toUpperCase();
     const dataPart = rawLine.substring(colonIdx + 1).trim();
-
-    if (/^https?:\/\//i.test(dataPart) || /^data:image\//i.test(dataPart)) {
-      return dataPart;
-    }
+    if (/^https?:\/\//i.test(dataPart) || /^data:image\//i.test(dataPart)) return dataPart;
 
     let mime = 'image/jpeg';
     if (propHeader.includes('PNG')) mime = 'image/png';
@@ -1300,10 +1087,7 @@
     else if (propHeader.includes('WEBP')) mime = 'image/webp';
 
     const cleanBase64 = dataPart.replace(/\s+/g, '');
-    if (cleanBase64.length > 20) {
-      return `data:${mime};base64,${cleanBase64}`;
-    }
-    return null;
+    return cleanBase64.length > 20 ? `data:${mime};base64,${cleanBase64}` : null;
   }
 
   function processLoadedText(text, fileName) {
@@ -1314,23 +1098,16 @@
     updateSelectedTestCount();
     updateSummaryStrip();
 
-    if (fileName) {
-      document.getElementById('selectedFileName').textContent = `✅ निवडलेली फाईल: ${fileName}`;
-    }
+    if (fileName) document.getElementById('selectedFileName').textContent = `✅ निवडलेली फाईल: ${fileName}`;
     document.getElementById('sampleRawWrap').style.display = 'none';
 
     const photoCount = parsedContacts.filter(c => c.photos && c.photos.length > 0).length;
     document.getElementById('convStatus').textContent =
-      `यशस्वीरित्या ${parsedContacts.length} कॉन्टॅक्ट्स लोड झाले (${photoCount} फोटोसह). खालील यादी तपासा व डाउनलोड करा.`;
+      `यशस्वीरित्या ${parsedContacts.length} कॉन्टॅक्ट्स लोड झाले (${photoCount} फोटोसह). खालील यादी तपासा व लाईव्ह एडिट करा.`;
 
     document.getElementById('step2Card').style.display = 'block';
     document.getElementById('step3Card').style.display = 'block';
     renderConverterRows(parsedContacts);
-
-    const autoGoogle = document.getElementById('autoGoogleChk');
-    if (autoGoogle && autoGoogle.checked && navigator.onLine) {
-      runGoogleTransliterationAll();
-    }
   }
 
   document.getElementById('vcfInput').addEventListener('change', function(e) {
@@ -1352,11 +1129,8 @@
     const box = document.getElementById('sampleRawBox');
     if (!wrap || !box || wrap.style.display !== 'block') return;
     const chosen = parsedContacts.filter(item => item.selectedForTest);
-    if (chosen.length > 0) {
-      box.textContent = buildVCFForList(chosen);
-    } else {
-      wrap.style.display = 'none';
-    }
+    if (chosen.length > 0) box.textContent = buildVCFForList(chosen);
+    else wrap.style.display = 'none';
   }
 
   function toggleTestSelect(id, isChecked) {
@@ -1384,24 +1158,16 @@
 
   function previewSelectedTestVCF() {
     const chosen = parsedContacts.filter(c => c.selectedForTest);
-    if (chosen.length === 0) {
-      alert('कृपया यादीतून आधी १ किंवा २ कॉन्टॅक्ट्सचे डावीकडील बॉक्स टिक करा.');
-      return;
-    }
-    const vcfString = buildVCFForList(chosen);
-    document.getElementById('sampleRawBox').textContent = vcfString;
+    if (chosen.length === 0) { alert('कृपया यादीतून आधी १ किंवा २ कॉन्टॅक्ट्सचे डावीकडील बॉक्स टिक करा.'); return; }
+    document.getElementById('sampleRawBox').textContent = buildVCFForList(chosen);
     document.getElementById('sampleRawWrap').style.display = 'block';
   }
 
   function downloadSelectedTestVCF() {
     const chosen = parsedContacts.filter(c => c.selectedForTest);
-    if (chosen.length === 0) {
-      alert('कृपया यादीतून टेस्ट करण्यासाठी आधी १ किंवा २ कॉन्टॅक्ट्सचे डावीकडील बॉक्स टिक करा.');
-      return;
-    }
+    if (chosen.length === 0) { alert('कृपया यादीतून टेस्ट करण्यासाठी आधी १ किंवा २ कॉन्टॅक्ट्सचे डावीकडील बॉक्स टिक करा.'); return; }
     const outVer = getEffectiveOutputVersion();
-    const vcfString = buildVCFForList(chosen);
-    const blob = new Blob([vcfString], { type: 'text/x-vcard;charset=utf-8' });
+    const blob = new Blob([buildVCFForList(chosen)], { type: 'text/x-vcard;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
@@ -1431,7 +1197,7 @@
     });
 
     duplicateGroups = [];
-    phoneMap.forEach((entry, normPhone) => {
+    phoneMap.forEach((entry) => {
       if (entry.indices.size > 1) {
         const items = Array.from(entry.indices).map(i => parsedContacts[i]);
         const uniqueNames = [...new Set(items.map(it => it.originalName || '(नाव नाही)'))];
@@ -1494,10 +1260,7 @@
       const tr = document.createElement('tr');
       tr.innerHTML = `
         <td>${gIdx + 1}</td>
-        <td>
-          <strong>${escapeHtml(grp.label)}</strong>
-          <div style="font-size:12px; color:#64748b; margin-top:3px;">${escapeHtml(grp.type)} (${grp.items.length} कार्ड्स)</div>
-        </td>
+        <td><strong>${escapeHtml(grp.label)}</strong><div style="font-size:12px; color:#64748b; margin-top:3px;">${escapeHtml(grp.type)} (${grp.items.length} कार्ड्स)</div></td>
         <td>${namesHtml}</td>
         <td class="edit-col">
           <input type="text" value="${escapeHtml(grp.chosenTop)}" oninput="duplicateGroups[${gIdx}].chosenTop = this.value" placeholder="वरचे नाव" />
@@ -1514,31 +1277,21 @@
     if (duplicateGroups.length === 0) return;
 
     duplicateGroups.forEach(grp => {
-      const combinedPhotos = [];
-      const combinedPhones = [];
-      const combinedRawPhones = [];
-      const combinedEmails = [];
+      const combinedPhotos = [], combinedPhones = [], combinedRawPhones = [], combinedEmails = [];
 
       grp.items.forEach(item => {
-        if (item.photos && item.photos.length > 0) {
-          item.photos.forEach(ph => { if (!combinedPhotos.includes(ph)) combinedPhotos.push(ph); });
-        }
-        if (item.phones) {
-          item.phones.forEach(p => { if (!combinedPhones.includes(p)) combinedPhones.push(p); });
-        }
-        if (item.rawPhones) {
-          item.rawPhones.forEach(rp => { if (!combinedRawPhones.includes(rp)) combinedRawPhones.push(rp); });
-        }
-        if (item.emails) {
-          item.emails.forEach(em => { if (!combinedEmails.includes(em)) combinedEmails.push(em); });
-        }
+        if (item.photos) item.photos.forEach(ph => { if (!combinedPhotos.includes(ph)) combinedPhotos.push(ph); });
+        if (item.phones) item.phones.forEach(p => { if (!combinedPhones.includes(p)) combinedPhones.push(p); });
+        if (item.rawPhones) item.rawPhones.forEach(rp => { if (!combinedRawPhones.includes(rp)) combinedRawPhones.push(rp); });
+        if (item.emails) item.emails.forEach(em => { if (!combinedEmails.includes(em)) combinedEmails.push(em); });
       });
 
       grp.items.forEach(item => {
         if (grp.chosenTop && grp.chosenTop.trim()) {
           item.hasName = true;
-          item.topName = grp.chosenTop.trim();
-          item.bottomName = grp.chosenBottom ? grp.chosenBottom.trim() : '';
+          item.manualEdited = true;
+          item.topName = grp.chosenTop.replace(/\s+/g, ' ').trim();
+          item.bottomName = grp.chosenBottom ? grp.chosenBottom.replace(/\s+/g, ' ').trim() : '';
           if (!item.originalName) item.originalName = item.topName;
         }
         if (combinedPhotos.length > 0) item.photos = [...combinedPhotos];
@@ -1548,9 +1301,7 @@
       });
     });
 
-    const seenPhones = new Set();
-    const seenNamedWithoutPhone = new Set();
-    const merged = [];
+    const seenPhones = new Set(), seenNamedWithoutPhone = new Set(), merged = [];
 
     parsedContacts.forEach(c => {
       if (c.phones.length > 0) {
@@ -1582,80 +1333,127 @@
     refreshSampleRawIfOpen();
     renderDuplicatesTab();
     renderConverterRows(parsedContacts);
-    document.getElementById('convStatus').textContent = `✅ सर्व डबल कॉन्टॅक्ट्स एकत्र केले (जुना फोटो व सर्व नंबर जतन केले)! एकूण ${parsedContacts.length} स्वच्छ कॉन्टॅक्ट्स तयार आहेत.`;
+    document.getElementById('convStatus').textContent = `✅ सर्व डबल कॉन्टॅक्ट्स एकत्र केले! एकूण ${parsedContacts.length} स्वच्छ कॉन्टॅक्ट्स तयार आहेत.`;
   }
 
-  function learnFromManualEdit(contactId, editedSide) {
+  function handleLiveEditInput(contactId, side, newValue) {
+    const c = parsedContacts.find(item => item.id === contactId);
+    if (!c) return;
+
+    c.manualEdited = true;
+    if (side === 'top') c.topName = newValue;
+    else c.bottomName = newValue;
+
+    const applyBar = document.getElementById(`applyBar_${contactId}`);
+    if (applyBar) applyBar.style.display = 'flex';
+
+    const badgeEl = document.getElementById(`editedBadge_${contactId}`);
+    if (badgeEl) badgeEl.style.display = 'inline-block';
+
+    refreshSampleRawIfOpen();
+  }
+
+  function applyEditToAllMatching(contactId) {
     const c = parsedContacts.find(item => item.id === contactId);
     if (!c || !c.hasName) return;
 
-    const origWords = (c.originalName || '').trim().split(/\s+/).filter(Boolean);
-    const topWords = (c.topName || '').trim().split(/\s+/).filter(Boolean);
-    const botWords = (c.bottomName || '').trim().split(/\s+/).filter(Boolean);
+    const origText = (c.originalName || '').replace(/\s+/g, ' ').trim();
+    const newTop = (c.topName || '').replace(/\s+/g, ' ').trim();
+    const newBot = (c.bottomName || '').replace(/\s+/g, ' ').trim();
 
-    let learnedPairs = [];
+    const origWords = origText.split(/\s+/).filter(Boolean);
+    const topWords = newTop.split(/\s+/).filter(Boolean);
+    const botWords = newBot.split(/\s+/).filter(Boolean);
 
-    if (editedSide === 'top') {
-      if (origWords.length === topWords.length) {
-        for (let i = 0; i < origWords.length; i++) {
-          const enClean = origWords[i].toLowerCase().replace(/[^a-z]/g, '');
-          const mrWord = topWords[i];
-          if (enClean.length >= 2 && /[\u0900-\u097F]/.test(mrWord) && customDict[enClean] !== mrWord) {
-            customDict[enClean] = mrWord;
-            customMrToEnDict[mrWord] = origWords[i].charAt(0).toUpperCase() + origWords[i].slice(1);
-            learnedPairs.push(`${origWords[i]} ⇄ ${mrWord}`);
+    const wordMapEnToMr = {}, wordMapMrToEn = {};
+
+    if (origWords.length === topWords.length) {
+      for (let i = 0; i < origWords.length; i++) {
+        if (/^[a-zA-Z]+$/.test(origWords[i])) {
+          const cleanEn = origWords[i].toLowerCase();
+          const cleanMr = topWords[i].replace(/[()\[\]{}]/g, '').trim();
+          if (cleanEn.length >= 2 && cleanMr) {
+            wordMapEnToMr[cleanEn] = cleanMr;
+            customDict[cleanEn] = cleanMr;
           }
         }
-      } else if (topWords.length === 1 && origWords.length === 1) {
-        const enClean = origWords[0].toLowerCase().replace(/[^a-z]/g, '');
-        if (enClean.length >= 2 && /[\u0900-\u097F]/.test(topWords[0])) {
-          customDict[enClean] = topWords[0];
-          customMrToEnDict[topWords[0]] = origWords[0];
-          learnedPairs.push(`${origWords[0]} ⇄ ${topWords[0]}`);
-        }
-      }
-      if (/[\u0900-\u097F]/.test(c.originalName) && currentMode === 'top-mr-bot-en') {
-        c.bottomName = marathiToEnglish(c.topName);
-      }
-    } else if (editedSide === 'bottom') {
-      if (topWords.length === botWords.length) {
-        for (let i = 0; i < botWords.length; i++) {
-          const enClean = botWords[i].toLowerCase().replace(/[^a-z]/g, '');
-          const mrWord = topWords[i];
-          if (enClean.length >= 2 && /[\u0900-\u097F]/.test(mrWord) && customMrToEnDict[mrWord] !== botWords[i]) {
-            customMrToEnDict[mrWord] = botWords[i];
-            customDict[enClean] = mrWord;
-            learnedPairs.push(`${mrWord} ⇄ ${botWords[i]}`);
-          }
-        }
-      }
-      if (!/[\u0900-\u097F]/.test(c.originalName)) {
-        c.topName = englishToMarathi(c.bottomName);
       }
     }
 
-    if (learnedPairs.length > 0) {
-      try {
-        localStorage.setItem('vcf_custom_marathi_dict', JSON.stringify(customDict));
-        localStorage.setItem('vcf_custom_mr_to_en_dict', JSON.stringify(customMrToEnDict));
-      } catch (e) {}
-
-      parsedContacts.forEach(item => {
-        if (item.hasName && item.id !== contactId) {
-          const pair = getTopAndBottom(item.originalName);
-          item.topName = pair.top;
-          item.bottomName = pair.bottom;
+    if (origWords.length === botWords.length && currentMode === 'top-mr-bot-en') {
+      for (let i = 0; i < origWords.length; i++) {
+        if (/^[a-zA-Z]+$/.test(origWords[i])) {
+          const cleanEn = origWords[i].toLowerCase();
+          if (cleanEn.length >= 2 && botWords[i]) {
+            wordMapMrToEn[cleanEn] = botWords[i];
+          }
         }
-      });
-
-      filterConverterTable();
-      detectDuplicateGroups();
-      refreshSampleRawIfOpen();
-
-      const statusEl = document.getElementById('customDictStatus');
-      if (statusEl) {
-        statusEl.textContent = `🧠 कायमचे सेव्ह झाले: ${learnedPairs.join(', ')}`;
       }
+    }
+
+    try {
+      localStorage.setItem('vcf_custom_marathi_dict', JSON.stringify(customDict));
+      localStorage.setItem('vcf_custom_mr_to_en_dict', JSON.stringify(customMrToEnDict));
+    } catch (e) {}
+
+    let updatedCount = 0;
+
+    parsedContacts.forEach(item => {
+      if (!item.hasName || item.id === contactId) return;
+      let changed = false;
+
+      if (item.originalName.replace(/\s+/g, ' ').trim().toLowerCase() === origText.toLowerCase()) {
+        item.topName = newTop;
+        if (currentMode === 'top-mr-bot-en') item.bottomName = newBot;
+        item.manualEdited = true;
+        changed = true;
+      } else {
+        const itemOrigWords = item.originalName.replace(/\s+/g, ' ').trim().split(/\s+/);
+        const itemTopWords = (item.topName || '').replace(/\s+/g, ' ').trim().split(/\s+/);
+        const itemBotWords = (item.bottomName || '').replace(/\s+/g, ' ').trim().split(/\s+/);
+
+        if (itemOrigWords.length === itemTopWords.length) {
+          for (let j = 0; j < itemOrigWords.length; j++) {
+            const key = itemOrigWords[j].toLowerCase().replace(/[^a-z]/g, '');
+            if (wordMapEnToMr[key] && itemTopWords[j] !== wordMapEnToMr[key]) {
+              itemTopWords[j] = wordMapEnToMr[key];
+              changed = true;
+            }
+            if (wordMapMrToEn[key] && currentMode === 'top-mr-bot-en' && itemBotWords[j] !== wordMapMrToEn[key]) {
+              itemBotWords[j] = wordMapMrToEn[key];
+              changed = true;
+            }
+          }
+          if (changed) {
+            item.topName = itemTopWords.join(' ');
+            if (currentMode === 'top-mr-bot-en') item.bottomName = itemBotWords.join(' ');
+            item.manualEdited = true;
+          }
+        }
+      }
+
+      if (changed) {
+        updatedCount++;
+        const topInp = document.getElementById(`topInp_${item.id}`);
+        const botInp = document.getElementById(`botInp_${item.id}`);
+        const badgeEl = document.getElementById(`editedBadge_${item.id}`);
+        if (topInp) topInp.value = item.topName;
+        if (botInp) botInp.value = item.bottomName;
+        if (badgeEl) badgeEl.style.display = 'inline-block';
+      }
+    });
+
+    const applyBar = document.getElementById(`applyBar_${contactId}`);
+    if (applyBar) applyBar.style.display = 'none';
+
+    detectDuplicateGroups();
+    refreshSampleRawIfOpen();
+
+    const statusEl = document.getElementById('customDictStatus');
+    if (statusEl) {
+      statusEl.textContent = updatedCount > 0
+        ? `✅ हा बदल इतर ${updatedCount} समान कॉन्टॅक्ट्सना लाईव्ह लागू झाला आणि डेटाबेसमध्ये सेव्ह झाला!`
+        : `✅ हा बदल डेटाबेसमध्ये कायमचा सेव्ह झाला.`;
     }
   }
 
@@ -1672,30 +1470,24 @@
       const phoneHtml = c.phones.length > 0 ? escapeHtml(c.phones.join(', ')) : '<span class="warn-num">⚠ नंबर नाही</span>';
       const chkHtml = `<td style="text-align:center;"><input type="checkbox" class="test-chk" ${c.selectedForTest ? 'checked' : ''} onchange="toggleTestSelect(${c.id}, this.checked)" /></td>`;
       const photoBadge = (c.photos && c.photos.length > 0) ? '<span class="tag tag-photo">🖼️ फोटो</span>' : '';
+      const editedBadge = `<span id="editedBadge_${c.id}" class="tag tag-edited" style="display:${c.manualEdited ? 'inline-block' : 'none'};">✏️ एडिटेड</span>`;
 
       if (!c.hasName) {
-        tr.innerHTML = `
-          ${chkHtml}
-          <td>${rowNum}</td>
-          <td><span class="no-name-tag">(नाव नाही)</span>${photoBadge}</td>
-          <td class="edit-col"><span class="no-name-tag">नावात बदल नाही</span></td>
-          <td>${phoneHtml}</td>
-        `;
+        tr.innerHTML = `${chkHtml}<td>${rowNum}</td><td><span class="no-name-tag">(नाव नाही)</span>${photoBadge}</td><td class="edit-col"><span class="no-name-tag">नावात बदल नाही</span></td><td>${phoneHtml}</td>`;
       } else {
         tr.innerHTML = `
           ${chkHtml}
           <td>${rowNum}</td>
-          <td><strong>${escapeHtml(c.originalName)}</strong>${c.fromOrg ? '<span class="tag tag-org">ORG</span>' : ''}${photoBadge}</td>
+          <td><strong>${escapeHtml(c.originalName)}</strong>${c.fromOrg ? '<span class="tag tag-org">ORG</span>' : ''}${photoBadge}${editedBadge}</td>
           <td class="edit-col">
-            <input type="text" placeholder="वरचे नाव (मुख्य)" value="${escapeHtml(c.topName)}"
-              oninput="parsedContacts[${c.id}].topName = this.value; refreshSampleRawIfOpen();"
-              onchange="learnFromManualEdit(${c.id}, 'top')" />
+            <input type="text" id="topInp_${c.id}" placeholder="वरचे नाव (मुख्य)" value="${escapeHtml(c.topName)}" oninput="handleLiveEditInput(${c.id}, 'top', this.value)" />
             ${currentMode === 'top-mr-bot-en'
-              ? `<input type="text" placeholder="खालचे नाव (दुसरी ओळ)" value="${escapeHtml(c.bottomName)}"
-                  oninput="parsedContacts[${c.id}].bottomName = this.value; refreshSampleRawIfOpen();"
-                  onchange="learnFromManualEdit(${c.id}, 'bottom')"
-                  style="background:#f8fafc; font-size:12px; color:#1e40af;" />`
+              ? `<input type="text" id="botInp_${c.id}" placeholder="खालचे नाव (दुसरी ओळ)" value="${escapeHtml(c.bottomName)}" oninput="handleLiveEditInput(${c.id}, 'bottom', this.value)" style="background:#f8fafc; font-size:12px; color:#1e40af;" />`
               : ''}
+            <div id="applyBar_${c.id}" style="display:none; justify-content:space-between; align-items:center; margin-top:2px;">
+              <button type="button" class="apply-all-btn" onclick="applyEditToAllMatching(${c.id})">✨ Apply All (समान नावांना लागू करा)</button>
+              <button type="button" style="background:none; border:none; color:#64748b; font-size:11px; cursor:pointer;" onclick="document.getElementById('applyBar_${c.id}').style.display='none'">✖</button>
+            </div>
           </td>
           <td>${phoneHtml}</td>
         `;
@@ -1722,12 +1514,10 @@
 
   function buildVCFForList(contactList) {
     const ver = getEffectiveOutputVersion();
-
     return contactList.map(c => {
-      const topFinal = c.hasName
-        ? ((c.topName && c.topName.trim()) ? c.topName.trim() : c.originalName)
-        : (c.phones[0] || 'Unknown');
-      const botFinal = (c.hasName && c.bottomName && c.bottomName.trim()) ? c.bottomName.trim() : '';
+      const rawTop = c.hasName ? ((c.topName && c.topName.trim()) ? c.topName : c.originalName) : (c.phones[0] || 'Unknown');
+      const topFinal = rawTop.replace(/\s+/g, ' ').trim();
+      const botFinal = (c.hasName && c.bottomName && c.bottomName.trim()) ? c.bottomName.replace(/\s+/g, ' ').trim() : '';
 
       let lines = [
         'BEGIN:VCARD',
@@ -1738,41 +1528,25 @@
 
       if (c.phones && c.phones.length > 0) {
         c.phones.forEach(p => {
-          if (ver === '2.1') {
-            lines.push(`TEL;CELL:${p}`);
-          } else if (ver === '3.0') {
-            lines.push(`TEL;TYPE=CELL:${p}`);
-          } else {
-            lines.push(`TEL;TYPE=cell;VALUE=uri:tel:${p.replace(/\s+/g, '')}`);
-          }
+          if (ver === '2.1') lines.push(`TEL;CELL:${p}`);
+          else if (ver === '3.0') lines.push(`TEL;TYPE=CELL:${p}`);
+          else lines.push(`TEL;TYPE=cell;VALUE=uri:tel:${p.replace(/\s+/g, '')}`);
         });
       }
-
       if (c.emails && c.emails.length > 0) {
         c.emails.forEach(em => {
           if (ver === '2.1') lines.push(`EMAIL;HOME:${em}`);
           else lines.push(`EMAIL;TYPE=HOME:${em}`);
         });
       }
-
-      if (botFinal) {
-        lines.push(formatPropertyForVersion('ORG', botFinal, ver));
-      }
-
-      if (c.photos && c.photos.length > 0) {
-        c.photos.forEach(ph => {
-          lines.push(ph);
-        });
-      }
-
+      if (botFinal) lines.push(formatPropertyForVersion('ORG', botFinal, ver));
+      if (c.photos && c.photos.length > 0) c.photos.forEach(ph => lines.push(ph));
       lines.push('END:VCARD');
       return lines.join('\r\n');
     }).join('\r\n') + '\r\n';
   }
 
-  function buildOutputVCF() {
-    return buildVCFForList(getActiveContactsForExport());
-  }
+  function buildOutputVCF() { return buildVCFForList(getActiveContactsForExport()); }
 
   function renderPreviewData() {
     document.getElementById('previewEmpty').style.display = 'none';
@@ -1796,22 +1570,11 @@
 
       const card = document.createElement('div');
       card.className = 'phone-card';
-      card.innerHTML = `
-        <div class="phone-call-tag">● Incoming call...</div>
-        <div class="phone-avatar">${avatarInner}</div>
-        <div class="phone-top-name">${escapeHtml(top)}</div>
-        ${bot ? `<div class="phone-sub-name">${escapeHtml(bot)}</div>` : ''}
-        <div class="phone-num">${escapeHtml(phone)}</div>
-      `;
+      card.innerHTML = `<div class="phone-call-tag">● Incoming call...</div><div class="phone-avatar">${avatarInner}</div><div class="phone-top-name">${escapeHtml(top)}</div>${bot ? `<div class="phone-sub-name">${escapeHtml(bot)}</div>` : ''}<div class="phone-num">${escapeHtml(phone)}</div>`;
       phoneGrid.appendChild(card);
 
       const tr = document.createElement('tr');
-      tr.innerHTML = `
-        <td>${idx + 1}</td>
-        <td><strong>${escapeHtml(top)}</strong> ${photoUrl ? '<span class="tag tag-photo">🖼️</span>' : ''}</td>
-        <td>${bot ? escapeHtml(bot) : '<span class="no-name-tag">-</span>'}</td>
-        <td>${escapeHtml(phone)}</td>
-      `;
+      tr.innerHTML = `<td>${idx + 1}</td><td><strong>${escapeHtml(top)}</strong> ${photoUrl ? '<span class="tag tag-photo">🖼️</span>' : ''}</td><td>${bot ? escapeHtml(bot) : '-'}</td><td>${escapeHtml(phone)}</td>`;
       tbody.appendChild(tr);
     });
     document.getElementById('previewRaw').textContent = buildOutputVCF();
@@ -1821,7 +1584,6 @@
     document.getElementById('previewPhone').style.display = mode === 'phone' ? 'grid' : 'none';
     document.getElementById('previewTableWrap').style.display = mode === 'table' ? 'block' : 'none';
     document.getElementById('previewRaw').style.display = mode === 'raw' ? 'block' : 'none';
-
     document.getElementById('btnPhoneView').className = mode === 'phone' ? 'btn' : 'btn btn-outline';
     document.getElementById('btnTableView').className = mode === 'table' ? 'btn' : 'btn btn-outline';
     document.getElementById('btnRawView').className = mode === 'raw' ? 'btn' : 'btn btn-outline';
@@ -1829,10 +1591,7 @@
 
   function downloadOutputVCF() {
     const vcfString = buildOutputVCF();
-    if (!vcfString.trim()) {
-      alert('कृपया आधी VCF फाईल निवडा.');
-      return;
-    }
+    if (!vcfString.trim()) { alert('कृपया आधी VCF फाईल निवडा.'); return; }
     const outVer = getEffectiveOutputVersion();
     const blob = new Blob([vcfString], { type: 'text/x-vcard;charset=utf-8' });
     const url = URL.createObjectURL(blob);
@@ -1843,31 +1602,44 @@
     URL.revokeObjectURL(url);
   }
 
-  function downloadUpdatedHtmlFile() {
+  function downloadCleanToolWithDatabase() {
     try {
       localStorage.setItem('vcf_custom_marathi_dict', JSON.stringify(customDict));
       localStorage.setItem('vcf_custom_mr_to_en_dict', JSON.stringify(customMrToEnDict));
     } catch (e) {}
 
-    let fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-    const mergedEnToMr = JSON.stringify(customDict);
-    const mergedMrToEn = JSON.stringify(customMrToEnDict);
+    const cloneDoc = document.documentElement.cloneNode(true);
+    cloneDoc.querySelector('#selectedFileName').textContent = 'अजून कोणतीही फाईल निवडलेली नाही';
+    cloneDoc.querySelector('#convStatus').textContent = '';
+    cloneDoc.querySelector('#customDictStatus').textContent = '';
+    cloneDoc.querySelector('#summaryStrip').innerHTML = '';
+    cloneDoc.querySelector('#convBody').innerHTML = '';
+    cloneDoc.querySelector('#dupBody').innerHTML = '';
+    cloneDoc.querySelector('#previewPhone').innerHTML = '';
+    cloneDoc.querySelector('#previewTableBody').innerHTML = '';
+    cloneDoc.querySelector('#previewRaw').textContent = '';
+    cloneDoc.querySelector('#noNameBody').innerHTML = '';
+    cloneDoc.querySelector('#viewBody').innerHTML = '';
+    cloneDoc.querySelector('#step2Card').style.display = 'none';
+    cloneDoc.querySelector('#step3Card').style.display = 'none';
+    cloneDoc.querySelector('#dupEmpty').style.display = 'block';
+    cloneDoc.querySelector('#dupContent').style.display = 'none';
+    cloneDoc.querySelector('#previewEmpty').style.display = 'block';
+    cloneDoc.querySelector('#previewContent').style.display = 'none';
+    cloneDoc.querySelector('#noNameEmpty').style.display = 'block';
+    cloneDoc.querySelector('#noNameContent').style.display = 'none';
+    cloneDoc.querySelector('#tabDupBtn').textContent = '२. डबल नंबर (0)';
+    cloneDoc.querySelector('#tabNoNameBtn').textContent = '४. नाव नसलेले (0)';
 
-    fullHtml = fullHtml.replace(
-      /customDict = JSON\.parse\(localStorage\.getItem\('vcf_custom_marathi_dict'\) \|\| '\{\}'\);/,
-      `customDict = Object.assign(${mergedEnToMr}, JSON.parse(localStorage.getItem('vcf_custom_marathi_dict') || '{}'));`
-    );
+    let cleanHtml = '<!DOCTYPE html>\n' + cloneDoc.outerHTML;
+    cleanHtml = cleanHtml.replace(/const savedBaseEnToMr = \{[\s\S]*?\};/, `const savedBaseEnToMr = ${JSON.stringify(customDict)};`);
+    cleanHtml = cleanHtml.replace(/const savedBaseMrToEn = \{[\s\S]*?\};/, `const savedBaseMrToEn = ${JSON.stringify(customMrToEnDict)};`);
 
-    fullHtml = fullHtml.replace(
-      /customMrToEnDict = JSON\.parse\(localStorage\.getItem\('vcf_custom_mr_to_en_dict'\) \|\| '\{\}'\);/,
-      `customMrToEnDict = Object.assign(${mergedMrToEn}, JSON.parse(localStorage.getItem('vcf_custom_mr_to_en_dict') || '{}'));`
-    );
-
-    const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
+    const blob = new Blob([cleanHtml], { type: 'text/html;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'vcf_marathi_converter_updated.html';
+    a.download = 'vcf_marathi_converter_database_updated.html';
     a.click();
     URL.revokeObjectURL(url);
   }
@@ -1887,67 +1659,46 @@
   function renderViewerTable(list) {
     document.getElementById('viewControls').style.display = 'flex';
     document.getElementById('viewTableWrap').style.display = 'block';
-    document.getElementById('viewCount').textContent = `एकूण कॉन्टॅक्ट्स: ${list.length}`;
+    document.getElementById('viewCount').textContent = `एकूण: ${list.length}`;
     const tbody = document.getElementById('viewBody');
     tbody.innerHTML = '';
-
     list.forEach((c, idx) => {
       const photoBadge = (c.photos && c.photos.length > 0) ? '<span class="tag tag-photo">🖼️ फोटो</span>' : '';
       const tr = document.createElement('tr');
-      tr.innerHTML = `
-        <td>${idx + 1}</td>
-        <td>${c.hasName ? `<strong>${escapeHtml(c.originalName)}</strong>` : '<span class="no-name-tag">(नाव नाही)</span>'}${photoBadge}</td>
-        <td>${escapeHtml(c.existingOrg || '-')}</td>
-        <td>${escapeHtml(c.phones.join(', ') || '-')}</td>
-      `;
+      tr.innerHTML = `<td>${idx + 1}</td><td>${c.hasName ? `<strong>${escapeHtml(c.originalName)}</strong>` : '(नाव नाही)'}${photoBadge}</td><td>${escapeHtml(c.existingOrg || '-')}</td><td>${escapeHtml(c.phones.join(', ') || '-')}</td>`;
       tbody.appendChild(tr);
     });
   }
 
   function filterViewer() {
     const q = document.getElementById('viewSearch').value.toLowerCase();
-    const filtered = viewerContacts.filter(c =>
+    renderViewerTable(viewerContacts.filter(c =>
       (c.originalName && c.originalName.toLowerCase().includes(q)) ||
       (c.existingOrg && c.existingOrg.toLowerCase().includes(q)) ||
       c.phones.some(p => p.includes(q))
-    );
-    renderViewerTable(filtered);
+    ));
   }
 
   function updateNoNameCount() {
-    const count = parsedContacts.filter(c => !c.hasName).length;
-    document.getElementById('tabNoNameBtn').textContent = `४. नाव नसलेले (${count})`;
+    document.getElementById('tabNoNameBtn').textContent = `४. नाव नसलेले (${parsedContacts.filter(c => !c.hasName).length})`;
   }
 
   function renderNoNameTab() {
     const noNameList = parsedContacts.filter(c => !c.hasName);
     if (noNameList.length === 0) {
       document.getElementById('noNameEmpty').style.display = 'block';
-      document.getElementById('noNameEmpty').textContent = 'तुमच्या फाईलमध्ये नाव नसलेला कोणताही नंबर नाही.';
       document.getElementById('noNameContent').style.display = 'none';
       return;
     }
-
     document.getElementById('noNameEmpty').style.display = 'none';
     document.getElementById('noNameContent').style.display = 'block';
-    document.getElementById('noNameSummary').textContent = `नाव नसलेले नंबर: ${noNameList.length}`;
-
+    document.getElementById('noNameSummary').textContent = `नाव नसलेले: ${noNameList.length}`;
     const tbody = document.getElementById('noNameBody');
     tbody.innerHTML = '';
-
     noNameList.forEach((c, idx) => {
-      const phoneText = c.phones.length > 0 ? escapeHtml(c.phones.join(', ')) : '<span class="warn-num">⚠ नंबर नाही</span>';
+      const phoneText = c.phones.length > 0 ? escapeHtml(c.phones.join(', ')) : '⚠ नंबर नाही';
       const tr = document.createElement('tr');
-      tr.innerHTML = `
-        <td>${idx + 1}</td>
-        <td><strong>${phoneText}</strong></td>
-        <td class="edit-col">
-          <input type="text" placeholder="येथे नाव टाइप करा..." value="${escapeHtml(c.originalName)}" oninput="assignNameToContact(${c.id}, this.value)" />
-        </td>
-        <td id="noNamePrev_${c.id}">
-          <span class="no-name-tag">सध्या नाव नाही</span>
-        </td>
-      `;
+      tr.innerHTML = `<td>${idx + 1}</td><td><strong>${phoneText}</strong></td><td class="edit-col"><input type="text" placeholder="येथे नाव टाइप करा..." value="${escapeHtml(c.originalName)}" oninput="assignNameToContact(${c.id}, this.value)" /></td><td id="noNamePrev_${c.id}">सध्या नाव नाही</td>`;
       tbody.appendChild(tr);
     });
   }
@@ -1957,6 +1708,7 @@
     const prevCell = document.getElementById(`noNamePrev_${id}`);
     if (isValidName(val)) {
       c.hasName = true;
+      c.manualEdited = true;
       c.originalName = cleanDisplayName(val);
       const pair = getTopAndBottom(c.originalName);
       c.topName = pair.top;
@@ -1967,7 +1719,7 @@
       c.originalName = '';
       c.topName = '';
       c.bottomName = '';
-      prevCell.innerHTML = `<span class="no-name-tag">सध्या नाव नाही</span>`;
+      prevCell.textContent = 'सध्या नाव नाही';
     }
     updateNoNameCount();
     updateSummaryStrip();
@@ -1977,10 +1729,9 @@
   }
 
   function escapeHtml(str) {
-    return String(str).replace(/[&<>"']/g, m => ({
-      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-    })[m]);
+    return String(str).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[m]);
   }
 </script>
-</body>
-</html>
+
+
+</body></html>
