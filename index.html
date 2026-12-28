@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html lang="mr"><head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<html lang="mr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>मराठी कॉन्टॅक्ट रूपांतरक (VCF Converter)</title>
   <style>
     :root {
@@ -337,7 +338,7 @@
       <div class="step-title"><span class="step-badge">१</span> कॉन्टॅक्ट फाईल (.vcf) निवडा</div>
       <div class="upload-zone">
         <label for="vcfInput" class="upload-btn-label">📂 मोबाईलमधून .vcf फाईल निवडा</label>
-        <input type="file" id="vcfInput" accept=".vcf,text/vcard,text/x-vcard">
+        <input type="file" id="vcfInput" accept=".vcf,text/vcard,text/x-vcard" />
         <div id="selectedFileName" class="file-name-display">अजून कोणतीही फाईल निवडलेली नाही</div>
       </div>
 
@@ -345,15 +346,15 @@
         <div style="font-size:13px; font-weight:700; color:#334155; margin-bottom:6px;">स्क्रीनवर नाव कसे दिसावे?</div>
         <div class="style-grid">
           <label class="style-card selected" id="optTopMrBotEn">
-            <input type="radio" name="convMode" value="top-mr-bot-en" checked="" onchange="changeMode('top-mr-bot-en')">
+            <input type="radio" name="convMode" value="top-mr-bot-en" checked onchange="changeMode('top-mr-bot-en')" />
             <div><strong>वर मराठी / खाली English</strong><span>रमेश पाटील / Ramesh Patil</span></div>
           </label>
           <label class="style-card" id="optEnMr">
-            <input type="radio" name="convMode" value="en-mr" onchange="changeMode('en-mr')">
+            <input type="radio" name="convMode" value="en-mr" onchange="changeMode('en-mr')" />
             <div><strong>फक्त मराठी</strong><span>रमेश पाटील</span></div>
           </label>
           <label class="style-card" id="optMrEn">
-            <input type="radio" name="convMode" value="mr-en" onchange="changeMode('mr-en')">
+            <input type="radio" name="convMode" value="mr-en" onchange="changeMode('mr-en')" />
             <div><strong>फक्त English</strong><span>Ramesh Patil</span></div>
           </label>
         </div>
@@ -389,28 +390,28 @@
       <div id="convStatus" style="margin-top:10px; font-size:13px; color:#059669; font-weight:600;"></div>
     </div>
 
-    <div class="card" id="step2Card" style="display: none;">
+    <div class="card" id="step2Card" style="display:none;">
       <div class="step-title"><span class="step-badge">२</span> नावे तपासा व लाईव्ह एडिट करा</div>
       <div class="summary-strip" id="summaryStrip"></div>
 
       <div style="background:#f0fdf4; border:1px solid #86efac; padding:10px; border-radius:10px; margin-bottom:12px; display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between;">
         <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
-          <input type="text" id="customEnInput" placeholder="English (उदा. patil)" style="padding:7px 10px; border:1px solid #86efac; border-radius:6px; font-size:13px; width:150px;">
-          <input type="text" id="customMrInput" placeholder="मराठी (उदा. पाटील)" style="padding:7px 10px; border:1px solid #86efac; border-radius:6px; font-size:13px; width:150px;">
+          <input type="text" id="customEnInput" placeholder="English (उदा. patil)" style="padding:7px 10px; border:1px solid #86efac; border-radius:6px; font-size:13px; width:150px;" />
+          <input type="text" id="customMrInput" placeholder="मराठी (उदा. पाटील)" style="padding:7px 10px; border:1px solid #86efac; border-radius:6px; font-size:13px; width:150px;" />
           <button class="btn btn-green" type="button" onclick="addCustomDictWord()">+ कायमचे सेव्ह करा</button>
         </div>
         <span id="customDictStatus" style="font-size:12px; color:#15803d; font-weight:600; width:100%;"></span>
       </div>
 
       <div class="toolbar">
-        <input type="text" id="convSearch" class="search-input" placeholder="🔍 नाव किंवा नंबर शोधा..." onkeyup="filterConverterTable()">
+        <input type="text" id="convSearch" class="search-input" placeholder="🔍 नाव किंवा नंबर शोधा..." onkeyup="filterConverterTable()" />
         <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-          <label style="font-size:13px; color:#475569; cursor:pointer;"><input type="checkbox" id="skipNoPhoneCheck" checked="" onchange="renderConverterRows(parsedContacts)"> रिकामे वगळा</label>
-          <button class="btn btn-amber" type="button" id="quickDupBtn" style="display: none;" onclick="openDuplicatesTab()">⚠️ डबल (<span id="quickDupCount">0</span>)</button>
+          <label style="font-size:13px; color:#475569; cursor:pointer;"><input type="checkbox" id="skipNoPhoneCheck" checked onchange="renderConverterRows(parsedContacts)" /> रिकामे वगळा</label>
+          <button class="btn btn-amber" type="button" id="quickDupBtn" style="display:none;" onclick="openDuplicatesTab()">⚠️ डबल (<span id="quickDupCount">0</span>)</button>
         </div>
       </div>
 
-      <details class="adv-details" style="margin-bottom:12px;" open="">
+      <details class="adv-details" style="margin-bottom:12px;">
         <summary>🧪 टेस्ट डाउनलोड किंवा अपडेटेड डेटाबेस टूल सेव्ह करा</summary>
         <div style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap;">
           <button class="btn btn-outline" type="button" onclick="downloadSelectedTestVCF()">🧪 टेस्ट डाउनलोड (<span id="selectedTestCount">0</span>)</button>
@@ -444,7 +445,7 @@
       </div>
     </div>
 
-    <div class="card" id="step3Card" style="display: none; background: rgb(240, 253, 244); border-color: rgb(134, 239, 172);">
+    <div class="card" id="step3Card" style="display:none; background:#f0fdf4; border-color:#86efac;">
       <div class="step-title"><span class="step-badge" style="background:var(--success);">३</span> खात्री करा आणि फाईल डाउनलोड करा</div>
       <div style="display:flex; gap:10px; flex-wrap:wrap;">
         <button class="btn btn-green btn-lg" onclick="downloadOutputVCF()">⬇️ नवीन मराठी VCF फाईल डाउनलोड करा</button>
@@ -455,10 +456,10 @@
   <!-- TAB 2: DUPLICATES -->
   <div id="duplicates" class="tab-content">
     <div class="card">
-      <div id="dupEmpty" style="text-align: center; padding: 30px; color: var(--muted); display: block;">तुमच्या फाईलमध्ये कोणतेही डबल कॉन्टॅक्ट्स नाहीत.</div>
-      <div id="dupContent" style="display: none;">
+      <div id="dupEmpty" style="text-align:center; padding:30px; color:var(--muted);">आधी <b>"१. नावे बदला"</b> मध्ये फाईल निवडा.</div>
+      <div id="dupContent" style="display:none;">
         <div class="toolbar">
-          <span class="stat-pill" id="dupSummary">एकूण डबल नंबर गट: 159</span>
+          <span class="stat-pill" id="dupSummary">डबल नंबर: 0</span>
           <div style="display:flex; gap:8px;">
             <button class="btn btn-amber" onclick="mergeAllDuplicates()">✨ सर्व एकत्र करा</button>
             <button class="btn btn-green" onclick="downloadOutputVCF()">⬇️ डाउनलोड</button>
@@ -477,7 +478,7 @@
   <!-- TAB 3: PREVIEW -->
   <div id="preview" class="tab-content">
     <div class="card">
-      <div id="previewEmpty" style="text-align: center; padding: 30px; color: var(--muted); display: block;">आधी <b>"१. नावे बदला"</b> मध्ये फाईल निवडा.</div>
+      <div id="previewEmpty" style="text-align:center; padding:30px; color:var(--muted);">आधी <b>"१. नावे बदला"</b> मध्ये फाईल निवडा.</div>
       <div id="previewContent" style="display:none;">
         <div class="toolbar">
           <div style="display:flex; gap:6px;">
@@ -502,10 +503,10 @@
   <!-- TAB 4: NO NAME -->
   <div id="noname" class="tab-content">
     <div class="card">
-      <div id="noNameEmpty" style="text-align: center; padding: 30px; color: var(--muted); display: block;">आधी <b>"१. नावे बदला"</b> मध्ये फाईल निवडा.</div>
-      <div id="noNameContent" style="display: none;">
+      <div id="noNameEmpty" style="text-align:center; padding:30px; color:var(--muted);">आधी <b>"१. नावे बदला"</b> मध्ये फाईल निवडा.</div>
+      <div id="noNameContent" style="display:none;">
         <div class="toolbar">
-          <span class="stat-pill" id="noNameSummary">नाव नसलेले: 3</span>
+          <span class="stat-pill" id="noNameSummary">नाव नसलेले: 0</span>
           <button class="btn btn-green" onclick="downloadOutputVCF()">⬇️ डाउनलोड</button>
         </div>
         <div class="table-wrap">
@@ -523,14 +524,14 @@
     <div class="card">
       <div class="upload-zone" style="background:#f0fdf4; border-color:#86efac;">
         <label for="viewerInput" class="upload-btn-label" style="background:var(--success);">🔍 तपासण्यासाठी .vcf निवडा</label>
-        <input type="file" id="viewerInput" accept=".vcf,text/vcard,text/x-vcard">
-        <div id="viewStatus" style="margin-top:8px; font-size:13px; color:#15803d; font-weight:600;">✅ तपासलेली फाईल: contacts_marathi_v2.1 (1).vcf (v2.1)</div>
+        <input type="file" id="viewerInput" accept=".vcf,text/vcard,text/x-vcard" />
+        <div id="viewStatus" style="margin-top:8px; font-size:13px; color:#15803d; font-weight:600;"></div>
       </div>
-      <div class="toolbar" id="viewControls" style="display: flex; margin-top: 14px;">
-        <span class="stat-pill" id="viewCount">एकूण: 559</span>
-        <input type="text" id="viewSearch" class="search-input" placeholder="शोधा..." onkeyup="filterViewer()">
+      <div class="toolbar" id="viewControls" style="display:none; margin-top:14px;">
+        <span class="stat-pill" id="viewCount">एकूण: 0</span>
+        <input type="text" id="viewSearch" class="search-input" placeholder="शोधा..." onkeyup="filterViewer()" />
       </div>
-      <div class="table-wrap" id="viewTableWrap" style="display: block;">
+      <div class="table-wrap" id="viewTableWrap" style="display:none;">
         <table>
           <thead><tr><th>क्र.</th><th>वरचे नाव</th><th>खालचे नाव</th><th>नंबर</th></tr></thead>
           <tbody id="viewBody"></tbody>
@@ -568,7 +569,7 @@
   let targetVersionSetting = 'auto';
 
   const savedBaseEnToMr = {"sai":"साई","dhavale":"धवले","deeksha":"दिक्षा","ghegde":"घेगडे","prachi":"प्राची","mande":"मांडे","pruthviraj":"पृथ्वीराज","adhar":"आधार","centre":"केंद्र","prashant":"प्रशांत","yenare":"येनरे","ji":"जी","vanshavi":"वैष्णवी","todkar":"तोडकर","monika":"मोनिका","sukanya":"सुकन्या","bhujbal":"भुजबळ","nirmal":"निर्मल","aqua":"अक्वा","kawade":"कवडे","gauri":"गौरी","madne":"मदने","bharti":"भारती","pawar":"पवार","aditya":"अदित्या","benke":"बनके","tai":"ताई","mavshi":"मावशी","tejal":"तेजल","mule":"मुळे","ncc":"एनसीसी","tanmay":"तन्मय","omkar":"ओंकार","bhalerav":"भालेराव","mavashi":"मावशी","kotul":"कोतुळ","kiran":"किरण","dalvi":"दळवी","hp":"एचपी","gas":"गॅस","abhishek":"अभिषेक","mhske":"म्हस्के","mhaske":"म्हस्के","bsnl":"बिएसएनएल","nitin":"नितीन","gavali":"गवळी","rahul":"राहुल","raju":"राजू","xyz":"एक्सवायजेड","nivrutti":"निवृत्ती","bodke":"बोडके","saylu":"सायलु","dada":"दादा","gotya":"गोट्या","raut":"राऊत","kaki":"काकी","cyber":"सायबर","hande":"हांडे","sharada":"शारदा","bhor":"भोर","supriya":"सुप्रिया","vahini":"वहिनी","call":"कॉल","mangal":"मंगल","atya":"आत्या","gavli":"गवळी","jyoti":"ज्योती","borade":"बोराडे","my":"माय","number":"नंबर","vishal":"विशाल","al":"एएल","entertainment":"एंटरटेनमेंट"};
-  const savedBaseMrToEn = {"साई":"Sai","धवले":"Dhavale","दिक्षा":"Deeksha","घेगडे":"Ghegde","प्राची":"Prachi","मांडे":"Mande","पृथ्वीराज":"Pruthviraj","आधार":"Adhar","केंद्र":"Centre","प्रशांत":"Prashant","येनरे":"Yenare","जी":"Ji","वैष्णवी":"Vanshavi","तोडकर":"Todkar","मोनिका":"Monika","सुकन्या":"Sukanya","भुजबळ":"Bhujbal","निर्मल":"Nirmal","अक्वा":"Aqua","कवडे":"Kawade","गौरी":"Gauri","मदने":"Madne","भारती":"Bharti","पवार":"Pawar","अदित्या":"Aditya","बनके":"Benke","ताई":"Tai","मावशी":"Mavashi","तेजल":"Tejal","मुळे":"Mule","एनसीसी":"Ncc","तन्मय":"Tanmay","ओंकार":"Omkar","भालेराव":"Bhalerav","कोतुळ":"Kotul","किरण":"Kiran","दळवी":"Dalvi","एचपी":"HP","गॅस":"Gas","अभिषेक":"Abhishek","म्हस्के":"Mhaske","बिएसएनएल":"Bsnl","नितीन":"Nitin","गवळी":"Gavali","राहुल":"Rahul","राजू":"Raju","एक्सवायजेड":"Xyz","निवृत्ती":"Nivrutti","बोडके":"Bodke","सायलु":"Saylu","दादा":"Dada","गोट्या":"Gotya","राऊत":"Raut","काकी":"Kaki","सायबर":"Cyber","हांडे":"Hande","शारदा":"Sharada","भोर":"Bhor","सुप्रिया":"Supriya","वहिनी":"Vahini","कॉल":"Call","मंगल":"Mangal","आत्या":"Atya","ज्योती":"Jyoti","बोराडे":"Borade","माय":"My","नंबर":"Number","विशाल":"Vishal","एएल":"AL","एंटरटेनमेंट":"entertainment","प्रशंत":"Prashant","12थ":"Th","12वी":"Th","मुले":"Mule","(एनसीसी)":"Ncc","अभिशेक":"Abhishek"};
+  const savedBaseMrToEn = {"साई":"Sai","धवले":"Dhavale","दिक्षा":"Deeksha","घेगडे":"Ghegde","प्राची":"Prachi","मांडे":"Mande","पृथ्वीराज":"Pruthviraj","आधार":"Adhar","केंद्र":"Centre","प्रशांत":"Prashant","येनरे":"Yenare","जी":"Ji","वैष्णवी":"Vanshavi","तोडकर":"Todkar","मोनिका":"Monika","सुकन्या":"Sukanya","भुजबळ":"Bhujbal","निर्मल":"Nirmal","अक्वा":"Aqua","कवडे":"Kawade","गौरी":"Gauri","मदने":"Madne","भारती":"Bharti","पवार":"Pawar","अदित्या":"Aditya","बनके":"Benke","ताई":"Tai","मावशी":"Mavashi","तेजल":"Tejal","मुळे":"Mule","एनसीसी":"Ncc","तन्मय":"Tanmay","ओंकार":"Omkar","भालेराव":"Bhalerav","कोतुळ":"Kotul","किरण":"Kiran","दळवी":"Dalvi","एचपी":"HP","गॅस":"Gas","अभिषेक":"Abhishek","म्हस्के":"Mhaske","बिएसएनएल":"Bsnl","नितीन":"Nitin","गवळी":"Gavali","राहुल":"Rahul","राजू":"Raju","एक्सवायजेड":"Xyz","निवृत्ती":"Nivrutti","बोडके":"Bodke","सायलु":"Saylu","दादा":"Dada","गोट्या":"Gotya","राऊत":"Raut","काकी":"Kaki","सायबर":"Cyber","हांडे":"Hande","शारदा":"Sharada","भोर":"Bhor","सुप्रिया":"Supriya","वहिनी":"Vahini","कॉल":"Call","मंगल":"Mangal","आत्या":"Atya","ज्योती":"Jyoti","बोराडे":"Borade","माय":"My","नंबर":"Number","विशाल":"Vishal","एएल":"AL","एंटरटेनमेंट":"entertainment"};
 
   let customDict = {};
   let customMrToEnDict = {};
@@ -577,12 +578,16 @@
     const storedMrToEn = JSON.parse(localStorage.getItem('vcf_custom_mr_to_en_dict') || '{}');
     delete storedEnToMr['th'];
     delete storedEnToMr['(ncc)'];
+    delete storedMrToEn['(एनसीसी)'];
+    delete storedMrToEn['12थ'];
+    delete storedMrToEn['12वी'];
     Object.keys(storedEnToMr).forEach(k => {
       storedEnToMr[k] = String(storedEnToMr[k]).replace(/[()\[\]{}]/g, '').trim();
     });
     customDict = Object.assign({}, savedBaseEnToMr, storedEnToMr);
     customMrToEnDict = Object.assign({}, savedBaseMrToEn, storedMrToEn);
     localStorage.setItem('vcf_custom_marathi_dict', JSON.stringify(customDict));
+    localStorage.setItem('vcf_custom_mr_to_en_dict', JSON.stringify(customMrToEnDict));
   } catch (e) {
     customDict = Object.assign({}, savedBaseEnToMr);
     customMrToEnDict = Object.assign({}, savedBaseMrToEn);
@@ -1620,6 +1625,9 @@
     cloneDoc.querySelector('#previewRaw').textContent = '';
     cloneDoc.querySelector('#noNameBody').innerHTML = '';
     cloneDoc.querySelector('#viewBody').innerHTML = '';
+    cloneDoc.querySelector('#viewStatus').textContent = '';
+    cloneDoc.querySelector('#viewControls').style.display = 'none';
+    cloneDoc.querySelector('#viewTableWrap').style.display = 'none';
     cloneDoc.querySelector('#step2Card').style.display = 'none';
     cloneDoc.querySelector('#step3Card').style.display = 'none';
     cloneDoc.querySelector('#dupEmpty').style.display = 'block';
@@ -1732,6 +1740,5 @@
     return String(str).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[m]);
   }
 </script>
-
-
-</body></html>
+</body>
+</html>
