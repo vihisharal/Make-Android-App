@@ -35,33 +35,37 @@
     .app-header h1 { margin: 0 0 4px; font-size: 20px; font-weight: 700; }
     .app-header p { margin: 0; font-size: 13px; color: #dbeafe; line-height: 1.4; }
 
-    /* Clean Navigation Tabs */
+    /* 6-Tab Grid Navigation (स्लाइडिंग ऐवजी सर्व ६ पर्याय एका नजरेत) */
     .nav-tabs {
-      display: flex;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
       gap: 6px;
       background: var(--card);
       padding: 6px;
       border-radius: 12px;
       border: 1px solid var(--border);
       margin-bottom: 14px;
-      overflow-x: auto;
+    }
+    @media (min-width: 680px) {
+      .nav-tabs { grid-template-columns: repeat(6, 1fr); }
     }
     .tab-btn {
-      flex: 1;
-      min-width: max-content;
-      padding: 10px 14px;
-      border: none;
-      background: transparent;
+      padding: 9px 6px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
       border-radius: 8px;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 600;
-      color: var(--muted);
+      color: #334155;
       cursor: pointer;
       transition: all 0.2s;
-      white-space: nowrap;
+      text-align: center;
+      line-height: 1.25;
+      white-space: normal;
     }
     .tab-btn.active {
       background: var(--primary);
+      border-color: var(--primary);
       color: #fff;
       box-shadow: 0 2px 6px rgba(37, 99, 235, 0.25);
     }
@@ -337,8 +341,8 @@
     <div style="display: flex; flex-wrap: wrap; gap: 6px; font-size: 12px; font-weight: 600; color: #166534;">
       <span>✅ जुने फोटो सुरक्षित राहतात</span> • 
       <span>✅ डबल नंबर एकत्र होतात</span> • 
-      <span>✅ इंटरनेटशिवाय चालते</span>
-      <span>✅ अधिक माहितीसाठी ६.मदत तपासुन पाहावे</span>
+      <span>✅ इंटरनेटशिवाय चालते</span> • 
+      <span>✅ अधिक माहितीसाठी ६. मदत तपासून पाहावे</span>
     </div>
   </div>
 
@@ -592,7 +596,7 @@
         <h3>पायरी ४: नवीन मराठी फाईल मोबाईलमध्ये कशी टाकावी (Import)?</h3>
         <ul>
           <li>फोनमधील सर्व जुने कॉन्टॅक्ट्स डिलीट झाल्यावर <b>Contacts ॲप ➔ Fix & manage (किंवा Settings) ➔ Import from file</b> वर क्लिक करा.</li>
-          <li>तुमचे Gmail खाते (किंवा Device) निवडा आणि डाउनलोड केलेली नवीन <code>contacts_marathi_v3.0.vcf</code> फाईल निवडा.</li>
+          <li>तुमचे Gmail खाते (किंवा Device) निवडा आणि डाउनलोड केलेली नवीन <code>contacts_marathi_v2.1.vcf</code> किंवा <code>contacts_marathi_v3.0.vcf</code> फाईल निवडा.</li>
           <li>काही सेकंदांत तुमचे सर्व कॉन्टॅक्ट्स जुन्या फोटोसह स्वच्छ मराठी व English मध्ये फोनमध्ये दिसू लागतील!</li>
         </ul>
       </div>
@@ -1763,7 +1767,11 @@
     const reader = new FileReader();
     reader.onload = evt => {
       viewerContacts = parseVCF(evt.target.result);
-      document.getElementById('viewStatus').textContent = `✅ तपासलेली फाईल: ${file.name} (v${detectedVersion})`;
+      const hasConvertedDualNames = viewerContacts.some(c => c.existingOrg && /[\u0900-\u097F]/.test(c.originalName));
+      const fileTypeLabel = hasConvertedDualNames
+        ? '✨ तयार झालेली मराठी फाईल (वर मराठी + खाली English) — मोबाईलमध्ये Import करण्यासाठी सज्ज!'
+        : '📂 मूळ कॉन्टॅक्ट फाईल — ही फाईल "१. नावे बदला" टॅबमध्ये अपलोड करा.';
+      document.getElementById('viewStatus').innerHTML = `✅ तपासलेली फाईल: <b>${escapeHtml(file.name)}</b> (v${detectedVersion})<br><span style="color:#1e40af;">${fileTypeLabel}</span>`;
       renderViewerTable(viewerContacts);
     };
     reader.readAsText(file, 'UTF-8');
